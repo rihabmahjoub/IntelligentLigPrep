@@ -1,3 +1,13 @@
+---
+title: IntelligentLigPrep
+emoji: 💊
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # IntelligentLigPrep
 
 A reproducible ligand-preparation and structural quality-control (QC) workflow for docking: ligand standardisation, explicit
