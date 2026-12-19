@@ -182,8 +182,6 @@
         <div class="compound-meta-flags" id="res-meta-flags"></div>
       </div>
 
-      <div class="qchips" id="res-summary" style="margin-top:14px;"></div>
-
       <!-- Downloads -->
       <div class="section-label" style="margin-top:24px;">// DOWNLOADS (selected prepared state)</div>
       <div class="downloads-row">
@@ -216,6 +214,18 @@
           <select id="state-select"></select>
         </label>
         <span class="state-info" id="state-info"></span>
+      </div>
+
+      <!-- Workflow stages + QC summary -->
+      <div class="split-2">
+        <div>
+          <div class="section-label">// PREPARATION WORKFLOW</div>
+          <div class="stagebar" id="stagebar"></div>
+        </div>
+        <div>
+          <div class="section-label">// QC CHECKS BY STATUS (counts)</div>
+          <div class="qcbars" id="qcbars"></div>
+        </div>
       </div>
 
       <!-- 3D / 2D viewers -->
@@ -258,16 +268,16 @@
         <span>// CHECKS ON THE SELECTED PREPARED STATE</span><span class="toggle-chevron">▾</span>
       </div>
       <div class="collapsible-body" id="sec-qc-state">
-        <div class="qchips" id="state-summary" style="margin-bottom:12px;"></div>
         <table class="qc" id="qc-state"></table>
       </div>
 
       <div class="section-toggle-label is-collapsed" onclick="toggleSection('sec-descriptors', this)">
-        <span>// MOLECULAR DESCRIPTORS & PUBLISHED RULE FLAGS</span><span class="toggle-chevron">▾</span>
+        <span>// MOLECULAR PROPERTIES & PUBLISHED RULE THRESHOLDS</span><span class="toggle-chevron">▾</span>
       </div>
       <div class="collapsible-body collapsed" id="sec-descriptors">
-        <div class="features-grid" id="features-grid"></div>
-        <table class="qc rules-table" id="rules-table"></table>
+        <div class="descbars" id="descbars"></div>
+        <p class="small" style="margin-top:10px;">Dashed marks: published rule thresholds (Lipinski Ro5 uses Wildman-Crippen LogP; Veber), shown for reference. They are not predictions of drug-likeness, activity or binding.</p>
+        <div class="pains-line" id="desc-extra"></div>
         <div class="pains-line" id="pains-line"></div>
       </div>
 
@@ -292,20 +302,6 @@
           <div class="ident-row"><span class="ident-label">Software versions</span><code class="ident-val" id="res-versions">—</code></div>
           <div class="ident-row"><span class="ident-label">Processing Time</span><code class="ident-val" id="res-time">—</code></div>
         </div>
-      </div>
-
-      <div class="section-toggle-label" onclick="toggleSection('sec-notes', this)">
-        <span>// WHAT THIS REPORT DOES AND DOES NOT TELL YOU</span><span class="toggle-chevron">▾</span>
-      </div>
-      <div class="collapsible-body" id="sec-notes">
-        <ul class="note-list">
-          <li>Every check is a measurement or a published rule applied to the prepared structure. There is no composite score and no prediction of binding, activity, ADMET or "docking readiness".</li>
-          <li>Protonation uses Dimorphite-DL (a generic substructure pKa table, not molecule-specific). When several states are plausible, the first is prepared unless "enumerate" is chosen.</li>
-          <li>RDKit tautomer canonicalisation is a scoring heuristic, not a pH-specific prediction. Other tautomers are reported but prepared only if "canonical" or "enumerate" is chosen.</li>
-          <li>One MMFF94 conformer is produced (ETKDGv3, fixed seed): a starting geometry for a flexible-ligand docking program, not a conformational ensemble.</li>
-          <li>A check marked <em>not assessed</em> could not be evaluated for this input; it is never silently counted as passed.</li>
-          <li>Receptor preparation, docking and scoring are outside the scope of this tool.</li>
-        </ul>
       </div>
 
     </div>
@@ -360,6 +356,16 @@
       </div>
     </div>
 
+
+    <!-- Benchmark summary -->
+    <div class="section-label" style="margin-top:34px;">// BENCHMARK PERFORMANCE</div>
+    <div class="features-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
+      <div class="feat-card"><div class="feat-label">Default redocking success</div><div class="feat-value">7/9<span class="feat-unit"> ligand cases</span></div></div>
+      <div class="feat-card"><div class="feat-label">Randomised SMILES: identical PDBQT</div><div class="feat-value">9/9<span class="feat-unit"> ligands</span></div></div>
+      <div class="feat-card"><div class="feat-label">Salt-form inputs redocked</div><div class="feat-value">2/2<span class="feat-unit"> ligands</span></div></div>
+      <div class="feat-card"><div class="feat-label">Median preparation time per state</div><div class="feat-value">0.125<span class="feat-unit"> s</span></div></div>
+    </div>
+    <p class="small" style="margin-top:12px;">These results describe a comparative evaluation on nine ligand cases from eight experimental PDB entries (AutoDock Vina redocking, top-ranked pose within 2 Å). They do not represent a general prediction of docking success or binding affinity.</p>
   </div>
 </section>
  <!-- Pipeline -->

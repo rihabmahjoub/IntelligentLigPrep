@@ -606,3 +606,28 @@ h1, h2, h3, h4, p {
 .pains-line{margin-top:10px;font-size:12px}
 .rules-table{margin-bottom:8px}
 .versions-line{margin-top:14px;font-family:var(--ff-mono);font-size:10px;color:var(--text-muted);word-break:break-word}
+
+/* workflow stages, QC status bars, descriptor bars */
+.stagebar{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
+.stage{flex:1 1 112px;min-width:112px;background:#fff;border:1px solid var(--border);border-top:3px solid var(--border-hi);border-radius:8px;padding:8px 9px}
+.stage b{display:block;font-family:var(--ff-mono);font-size:9.5px;letter-spacing:.03em;overflow-wrap:anywhere;text-transform:uppercase;color:var(--text);font-weight:500}
+.stage span{display:block;margin-top:3px;font-size:11px;color:var(--text-muted)}
+.stage.pass{border-top-color:var(--green-100)}.stage.pass span{color:var(--green-100)}
+.stage.warn{border-top-color:var(--amber)}.stage.warn span{color:var(--amber)}
+.stage.fail{border-top-color:var(--red)}.stage.fail span{color:var(--red)}
+.stage.not_assessed{border-top-color:#999}.stage.not_assessed span{font-style:italic;color:#555}
+.qcbar-row{margin-bottom:14px}
+.qcbar-row .cap{font-family:var(--ff-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:5px}
+.qcstack{display:flex;height:22px;border-radius:6px;overflow:hidden;background:#eef0f4;gap:2px}
+.qcstack div{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--ff-mono);font-size:11px;min-width:18px}
+.qcstack .pass{background:#4f8a1f}.qcstack .warn{background:#b45309}.qcstack .fail{background:#c62828}.qcstack .info{background:var(--accent)}
+.qcstack .not_assessed{background:repeating-linear-gradient(45deg,#8a8a8a,#8a8a8a 4px,#a8a8a8 4px,#a8a8a8 8px)}
+.qclegend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-family:var(--ff-mono);font-size:10px;color:var(--text)}
+.qclegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.descbars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 28px}
+.dbar .top{display:flex;justify-content:space-between;font-family:var(--ff-mono);font-size:11px;margin-bottom:4px}
+.dbar .top b{font-weight:500;color:var(--text)}.dbar .top span{color:var(--text-muted)}
+.dbar .track{position:relative;height:10px;background:#eef0f4;border-radius:5px}
+.dbar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--accent)}
+.dbar .fill.over{background:var(--amber)}
+.dbar .mark{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed #333}

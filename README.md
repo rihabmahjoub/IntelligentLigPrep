@@ -1,12 +1,3 @@
----
-title: IntelligentLigPrep
-emoji: 💊
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
----
-
 # IntelligentLigPrep
 
 A reproducible ligand-preparation and structural quality-control (QC) workflow for docking: ligand standardisation, explicit
@@ -14,38 +5,25 @@ protonation / tautomer / stereochemistry handling, 3D generation (ETKDGv3 + MMFF
 structure-level checks, available as a web application and as a Python package. It reports measurements and published rule
 flags only: no composite score and no prediction of binding, activity or ADMET.
 
-Live application: https://huggingface.co/spaces/StructBioinfo/intelligent_ligand_preparation  
-Source code: https://github.com/rihabmahjoub/IntelligentLigPrep  
-Render deployment: to be added if/when deployed.  
+## Live applications
+
+- **Render:** https://intelligentligprep.onrender.com/
+- **Hugging Face:** https://huggingface.co/spaces/StructBioinfo/intelligent_ligand_preparation
+## Visual reporting
+
+The interface includes:
+
+- A structural QC summary showing counts by status, without a composite score.
+- Molecular property visualisations with Lipinski and Veber reference thresholds.
+- A preparation workflow indicator derived from recorded QC checks.
+- A summary of the comparative benchmark results.
+
+These visualisations are descriptive. They do not predict binding affinity, docking success or biological activity.
+## Source code
+
+https://github.com/rihabmahjoub/IntelligentLigPrep  
 Citation: Mahjoub R, Mahjoub G, Khamessi O, Ghedira K. IntelligentLigPrep: a reproducible ligand-preparation and structural
 quality-control workflow, with comparative redocking benchmarking (in preparation, 2026). BIMS-Lab, Institut Pasteur de Tunis.
-
-## Layout
-```
-app.py                 Flask app (POST /analyze, GET /api/compound/<id>, POST /download, GET /health)
-ligprep/               core (standardise, tautomers, protomers, stereo, 3D, PDBQT), qc, descriptors, chembl, pipeline
-templates/, static/    web interface
-benchmarks/            redocking benchmark on 8 RCSB entries / 9 ligand cases (see benchmarks/README.md)
-benchmarks/diagnostics/  extended diagnostics of the 1M17 and 5LOF crystal controls (Table S7, Fig. S7)
-audit/                 consistency audit (checksums, mapping controls, wwPDB / ChEMBL identity checks)
-supplementary/         supplementary tables
-tests/                 pytest (real molecules only)
-Dockerfile, render.yaml  deployment on Render (Docker)
-```
-
-## Run locally
-```bash
-python -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
-python app.py                      # http://localhost:7860   (set PORT to change)
-python -m pytest -m "not network"  # 26 tests
-python audit/audit.py              # full audit (needs internet for the wwPDB / ChEMBL checks); --no-network for offline
-```
-
-## Deploy on Render
-Push the repository to GitHub, then in Render choose *New > Blueprint* (uses `render.yaml`) or *New > Web Service* with
-runtime *Docker*, health-check path `/health`. The container listens on `$PORT`. The free plan sleeps after inactivity
-and has limited memory: test the largest ligands and the enumeration options before relying on it.
 
 ## Reproduce the benchmark
 See `benchmarks/README.md`. Pinned inputs and checksums: `benchmarks/results/INPUTS.sha256`, `benchmarks/results/MANIFEST.sha256`,

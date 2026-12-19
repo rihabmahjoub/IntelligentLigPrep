@@ -105,9 +105,6 @@ async function runAnalysis() {
 // RENDERING
 // ══════════════════════════════════════════════════════════
 const STATUSES = ["pass", "warn", "fail", "info", "not_assessed"];
-function chips(sum) {
-  return STATUSES.filter(k => sum[k]).map(k => `<span class="qchip ${k}">${sum[k]} ${k.replace("_", " ")}</span>`).join("");
-}
 function qcTable(rows) {
   let g = "", h = "";
   for (const c of rows || []) {
@@ -135,8 +132,7 @@ function renderHeader(d) {
   const isChembl = !!d.chembl_id;
   $("res-id-label").textContent = isChembl ? "ChEMBL ID" : "INPUT";
   $("res-chembl-id").textContent = isChembl ? d.chembl_id : "SMILES";
-  const name = isChembl && d.meta ? (d.meta.pref_name || d.chembl_id) : "Compound from SMILES";
-  $("res-name").textContent = name;
+  $("res-name").textContent = isChembl && d.meta ? (d.meta.pref_name || d.chembl_id) : "Compound from SMILES";
   $("res-formula").textContent = (d.descriptors && d.descriptors.Formula) || "—";
   const flags = [];
   const std = d.standardisation || {};
@@ -144,12 +140,50 @@ function renderHeader(d) {
   if (std.neutralised) flags.push("neutralised");
   flags.push(`${d.states.length} state${d.states.length === 1 ? "" : "s"} prepared`);
   if (d.truncated_states) flags.push("state list truncated");
+  (d.warnings || []).forEach(w => flags.push(w));
   $("res-meta-flags").innerHTML = flags.map(f => `<span class="meta-flag">${esc(f)}</span>`).join("");
-  const total = { pass: 0, warn: 0, fail: 0, info: 0, not_assessed: 0 };
-  const add = s => { for (const k in s) total[k] = (total[k] || 0) + s[k]; };
-  add(d.molecule_qc_summary); d.states.forEach(s => add(s.qc_summary));
-  $("res-summary").innerHTML = chips(total) + (d.warnings && d.warnings.length
-    ? ` <span class="small" style="align-self:center">${d.warnings.map(esc).join(" · ")}</span>` : "");
+}
+
+// ── Workflow stages (derived from the recorded checks) ────
+const SEV = { fail: 3, warn: 2, not_assessed: 1, pass: 0, info: 0 };
+function worst(checks) {
+  let w = "pass";
+  for (const c of checks) if (SEV[c.status] > SEV[w]) w = c.status;
+  return w;
+}
+function stageDefs(d, s) {
+  const mq = d.molecule_qc || [], sq = s.qc || [];
+  const g = (arr, grp) => arr.filter(c => c.group === grp);
+  const lab = (arr, text) => arr.filter(c => c.label.startsWith(text));
+  const chem = g(mq, "Chemical state").filter(c => !c.label.startsWith("PAINS"));
+  return [
+    ["Input", lab(mq, "Input parsed")],
+    ["Standardisation", g(mq, "Input and standardisation").filter(c => !c.label.startsWith("Input parsed"))],
+    ["Tautomer / protonation", chem],
+    ["3D generation", lab(sq, "3D embedding")],
+    ["Minimisation", lab(sq, "Force-field")],
+    ["PDBQT", g(sq, "PDBQT file")],
+    ["Structural QC", g(sq, "3D structure").filter(c => !c.label.startsWith("3D embedding") && !c.label.startsWith("Force-field"))],
+  ];
+}
+const STAGE_TXT = { pass: "completed", warn: "warning", fail: "failed", not_assessed: "not assessed" };
+function renderStages(d, s) {
+  $("stagebar").innerHTML = stageDefs(d, s).map(([name, checks]) => {
+    const st = checks.length ? worst(checks) : "not_assessed";
+    return `<div class="stage ${st}"><b>${esc(name)}</b><span>${STAGE_TXT[st]}</span></div>`;
+  }).join("");
+}
+
+// ── QC status counts (counts only; no percentage, no score) ─
+const QC_COL = { pass: "PASS", warn: "WARN", fail: "FAIL", info: "INFO", not_assessed: "NOT ASSESSED" };
+function stackRow(caption, sum) {
+  const segs = STATUSES.filter(k => sum[k]).map(k => `<div class="${k}" style="flex:${sum[k]}" title="${QC_COL[k]}: ${sum[k]}">${sum[k]}</div>`).join("");
+  return `<div class="qcbar-row"><div class="cap">${esc(caption)}</div><div class="qcstack">${segs}</div></div>`;
+}
+function renderQcBars(d, s) {
+  const legend = STATUSES.map(k => `<span><i class="qcstack-${k}" style="background:${{pass:"#4f8a1f",warn:"#b45309",fail:"#c62828",info:"#1B4EB8",not_assessed:"#8a8a8a"}[k]}"></i>${QC_COL[k]} ${(d.molecule_qc_summary[k] || 0) + (s.qc_summary[k] || 0)}</span>`).join("");
+  $("qcbars").innerHTML = stackRow("Structure-level checks", d.molecule_qc_summary) +
+    stackRow(`Selected state: ${s.label}`, s.qc_summary) + `<div class="qclegend">${legend}</div>`;
 }
 
 function renderStates(d) {
@@ -163,25 +197,35 @@ function curState() { return _result.states[+$("state-select").value || 0]; }
 function showState(i) {
   const s = _result.states[i];
   $("state-info").textContent = `${s.forcefield} energy ${s.energy_kcal_mol} kcal/mol · ${s.smiles}`;
-  $("state-summary").innerHTML = chips(s.qc_summary) +
-    (s.warnings && s.warnings.length ? ` <span class="small" style="align-self:center">${s.warnings.map(esc).join(" · ")}</span>` : "");
+  renderStages(_result, s);
+  renderQcBars(_result, s);
   $("qc-state").innerHTML = qcTable(s.qc);
   // refresh whichever 3D pane is visible
   const active = document.querySelector(".view-pane.active");
   if (active && active.id !== "view-2d") switchViewer(active.id.replace("view-", ""), null);
 }
 
+const DESC_BARS = [
+  ["MW", "Molecular weight", "Da", 500, "Lipinski ≤ 500"],
+  ["LogP", "LogP (Wildman-Crippen)", "", 5, "Lipinski ≤ 5"],
+  ["TPSA", "TPSA", "Å²", 140, "Veber ≤ 140"],
+  ["HBD", "H-bond donors", "", 5, "Lipinski ≤ 5"],
+  ["HBA", "H-bond acceptors", "", 10, "Lipinski ≤ 10"],
+  ["RotB", "Rotatable bonds", "", 10, "Veber ≤ 10"],
+];
 function renderDescriptors(d) {
   const desc = d.descriptors || {};
-  const units = { MW: "Da", LogP: "", TPSA: "Å²", MolRefractivity: "" };
-  const skip = new Set(["Formula", "ExactMW"]);
-  $("features-grid").innerHTML = Object.entries(desc).filter(([k]) => !skip.has(k)).map(([k, v]) => `
-    <div class="feat-card">
-      <div class="feat-label">${esc(k)}</div>
-      <div class="feat-value">${v === null ? "n/a" : esc(v)}<span class="feat-unit"> ${units[k] || ""}</span></div>
-    </div>`).join("");
-  $("rules-table").innerHTML = "<tr class='grp'><td>Rule</td><td>Violations</td><td>Detail</td></tr>" +
-    (d.rules || []).map(r => `<tr><td>${esc(r.rule)}</td><td>${esc(r.violations)}</td><td>${esc(r.detail)}${r.note ? `<div class="small">${esc(r.note)}</div>` : ""}</td></tr>`).join("");
+  $("descbars").innerHTML = DESC_BARS.map(([k, name, unit, thr, rule]) => {
+    const v = desc[k];
+    if (v === null || v === undefined) return `<div class="dbar"><div class="top"><b>${name}</b><span>n/a</span></div></div>`;
+    const max = Math.max(Math.abs(v), thr) * 1.25 || 1;
+    const w = Math.max(0, Math.min(100, Math.abs(v) / max * 100)), t = thr / max * 100;
+    return `<div class="dbar"><div class="top"><b>${name}: ${esc(v)}${unit ? " " + unit : ""}</b><span>${rule}</span></div>
+      <div class="track"><div class="fill${v > thr ? " over" : ""}" style="width:${w}%"></div><div class="mark" style="left:${t}%"></div></div></div>`;
+  }).join("");
+  const other = [["QED", "QED"], ["SAScore", "SAScore"], ["HeavyAtoms", "Heavy atoms"], ["Rings", "Rings"], ["Fsp3", "Fsp3"], ["FormalCharge", "Formal charge"]]
+    .filter(([k]) => desc[k] !== undefined && desc[k] !== null).map(([k, n]) => `${n} ${desc[k]}`).join(" · ");
+  $("desc-extra").textContent = other;
   const p = d.pains || {};
   $("pains-line").textContent = p.available
     ? `PAINS alerts (Baell & Holloway, A/B/C): ${p.n_alerts}${p.alerts && p.alerts.length ? " — " + p.alerts.join(", ") : ""}`
