@@ -12,6 +12,7 @@ ENV PATH="/home/user/.local/bin:$PATH" PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECOD
 COPY --chown=user ligprep/ ligprep/
 COPY --chown=user templates/ templates/
 COPY --chown=user static/ static/
+COPY --chown=user app.py .
 EXPOSE 7860
 # shell form so that $PORT is expanded (Render sets it at run time)
 CMD gunicorn --workers 1 --threads 2 --timeout 180 --bind 0.0.0.0:${PORT} --access-logfile - --error-logfile - app:app
