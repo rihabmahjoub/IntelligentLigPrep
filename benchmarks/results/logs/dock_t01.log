@@ -1,0 +1,13 @@
+/tmp/claude-0/-home-claude/9c979df4-4363-536c-a098-3156b35f851e/scratchpad/v4/IntelligentLigPrep/benchmarks/../ligprep/core.py:28: DeprecationWarning: rdkit.Chem.EnumerateStereoisomers is deprecated, please use rdkit.Chem.rdEnumerateStereoisomers instead.
+  from rdkit.Chem.EnumerateStereoisomers import EnumerateStereoisomers, StereoEnumerationOptions   # noqa: deprecated path, still the working one in RDKit 2026.09
+[dock] 121 unique jobs
+[dock] 10/121
+[dock] 20/121
+[dock] 30/121
+[dock] 40/121
+[dock] 50/121
+[dock] 60/121
+[dock] 70/121
+[dock] 80/121
+[dock] 90/121
+[dock] 100/121

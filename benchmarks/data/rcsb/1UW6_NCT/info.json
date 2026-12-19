@@ -1,0 +1,308 @@
+{
+ "complex_id": "1UW6_NCT",
+ "pdb_id": "1UW6",
+ "ligand": "NCT",
+ "ligand_chain": "A",
+ "altloc": "\u0000",
+ "ligand_smiles_from_entry": "CN1CCC[C@H]1c1cccnc1",
+ "heavy_atoms": 12,
+ "ccd_net_charge": 0,
+ "reference_neutralised_from_ccd_cation": false,
+ "reference_formal_charge": 0,
+ "receptor_chains": [
+  "A",
+  "B"
+ ],
+ "missing_heavy_atoms_rebuilt": 0,
+ "internal_gaps_not_built": 2,
+ "ligand_identity": {
+  "ccd_formula": "C10 H14 N2",
+  "ccd_name": "(S)-3-(1-METHYLPYRROLIDIN-2-YL)PYRIDINE",
+  "heavy_atoms_expected": 12,
+  "heavy_atoms_in_entry": 12,
+  "heavy_atom_composition_match": true,
+  "ccd_descriptor_in_entry": false,
+  "max_bond_length_deviation_from_covalent_radii_A": 0.115,
+  "n_components_in_graph": 1,
+  "inchi_entry": "InChI=1S/C10H14N2/c1-12-7-3-5-10(12)9-4-2-6-11-8-9/h2,4,6,8,10H,3,5,7H2,1H3/t10-/m0/s1"
+ },
+ "entry_metadata": {
+  "title": "X-ray structure of acetylcholine binding protein (AChBP) in complex with nicotine",
+  "method": "X-RAY DIFFRACTION",
+  "resolution": 2.2,
+  "deposited": "2004-01-30",
+  "r_free": "0.26533",
+  "r_work": "0.22164",
+  "space_group": "P 21 21 2",
+  "polymer_entities": [
+   {
+    "name": "1",
+    "n_seqres": 211
+   }
+  ],
+  "uniprot": [
+   {
+    "db": "UNP",
+    "acc": "P58154"
+   }
+  ],
+  "seq_differences": [
+   {
+    "chain": "A",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "A",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "B",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "B",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "C",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "C",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "D",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "D",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "E",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "E",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "F",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "F",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "G",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "G",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "H",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "H",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "I",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "I",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "J",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "J",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "K",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "K",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "L",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "L",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "M",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "M",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "N",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "N",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "O",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "O",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "P",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "P",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "Q",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "Q",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "R",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "R",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "S",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "S",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   },
+   {
+    "chain": "T",
+    "res": "GLU",
+    "num": "0",
+    "details": "conflict"
+   },
+   {
+    "chain": "T",
+    "res": "PHE",
+    "num": "1",
+    "details": "conflict"
+   }
+  ],
+  "covalent_links_to_ligand": 0
+ },
+ "other_chain_contacts_excluded_atoms_4p5A": {},
+ "symmetry_mate_contacts_excluded_atoms_4p5A": 0,
+ "residues_outside_range_removed": 0,
+ "ligand_altlocs": "\u0000",
+ "ligand_mean_occupancy": 1.0,
+ "box": 22.0,
+ "centre": [
+  83.593,
+  69.559,
+  -10.087
+ ],
+ "residues_dropped": [],
+ "receptor_pdbqt_written": true,
+ "terminal_OXT_removed": 2,
+ "resolution": 2.2
+}

@@ -1,0 +1,48 @@
+complex,test,rmsd,status,reason,n_matches,bond_diffs,stereo_checked,stereo_mismatch,expected_behaviour
+1M17_AQ4,positive: crystal ligand via Meeko PDBQT,0.0,ok,,1,0,0,0,as expected
+1M17_AQ4,positive: reference atoms re-ordered,0.0,ok,,1,0,0,0,as expected
+1M17_AQ4,negative: mirror-image pose,44.8463,ok,,1,0,0,0,as expected
+1M17_AQ4,negative: one heavy atom deleted,,composition_mismatch,pose minus reference: C-1,0,,0,0,as expected
+1M17_AQ4,negative: two carbons on the same position,,duplicated_atoms,two pose atoms closer than 0.5 A,0,,0,0,as expected
+1UW6_NCT,positive: crystal ligand via Meeko PDBQT,0.0,ok,,1,0,1,0,as expected
+1UW6_NCT,positive: reference atoms re-ordered,0.0,ok,,1,0,1,0,as expected
+1UW6_NCT,negative: mirror-image pose,167.233,ok,,1,0,1,1,as expected
+1UW6_NCT,negative: one heavy atom deleted,,composition_mismatch,pose minus reference: C-1,0,,0,0,as expected
+1UW6_NCT,negative: two carbons on the same position,,duplicated_atoms,two pose atoms closer than 0.5 A,0,,0,0,as expected
+2HYY_STI,positive: crystal ligand via Meeko PDBQT,0.0,ok,,4,0,0,0,as expected
+2HYY_STI,positive: reference atoms re-ordered,0.0,ok,,4,0,0,0,as expected
+2HYY_STI,negative: mirror-image pose,30.0847,ok,,4,0,0,0,as expected
+2HYY_STI,negative: one heavy atom deleted,,composition_mismatch,pose minus reference: C-1,0,,0,0,as expected
+2HYY_STI,negative: two carbons on the same position,,duplicated_atoms,two pose atoms closer than 0.5 A,0,,0,0,as expected
+3MXF_JQ1,positive: crystal ligand via Meeko PDBQT,0.0,ok,,12,0,1,0,as expected
+3MXF_JQ1,positive: reference atoms re-ordered,0.0,ok,,12,0,1,0,as expected
+3MXF_JQ1,negative: mirror-image pose,57.6681,ok,,12,0,1,1,as expected
+3MXF_JQ1,negative: one heavy atom deleted,,composition_mismatch,pose minus reference: C-1,0,,0,0,as expected
+3MXF_JQ1,negative: two carbons on the same position,,duplicated_atoms,two pose atoms closer than 0.5 A,0,,0,0,as expected
+4LVT_1XJ,positive: crystal ligand via Meeko PDBQT,0.0,ok,,1536,0,1,0,as expected
+4LVT_1XJ,positive: reference atoms re-ordered,0.0,ok,,1536,0,1,0,as expected
+4LVT_1XJ,negative: mirror-image pose,15.7726,ok,,1536,0,1,1,as expected
+4LVT_1XJ,negative: one heavy atom deleted,,composition_mismatch,pose minus reference: C-1,0,,0,0,as expected
+4LVT_1XJ,negative: two carbons on the same position,,duplicated_atoms,two pose atoms closer than 0.5 A,0,,0,0,as expected
+5LOF_70R,positive: crystal ligand via Meeko PDBQT,0.0,ok,,24,0,1,0,as expected
+5LOF_70R,positive: reference atoms re-ordered,0.0,ok,,24,0,1,0,as expected
+5LOF_70R,negative: mirror-image pose,28.3303,ok,,24,0,1,1,as expected
+5LOF_70R,negative: one heavy atom deleted,,composition_mismatch,pose minus reference: C-1,0,,0,0,as expected
+5LOF_70R,negative: two carbons on the same position,,duplicated_atoms,two pose atoms closer than 0.5 A,0,,0,0,as expected
+5X72_P59,positive: crystal ligand via Meeko PDBQT,0.0,ok,,2,0,1,0,as expected
+5X72_P59,positive: reference atoms re-ordered,0.0,ok,,2,0,1,0,as expected
+5X72_P59,negative: mirror-image pose,39.0251,ok,,2,0,1,1,as expected
+5X72_P59,negative: one heavy atom deleted,,composition_mismatch,pose minus reference: O-1,0,,0,0,as expected
+5X72_P59,negative: two carbons on the same position,,duplicated_atoms,two pose atoms closer than 0.5 A,0,,0,0,as expected
+5X72_P69,positive: crystal ligand via Meeko PDBQT,0.0,ok,,2,0,1,0,as expected
+5X72_P69,positive: reference atoms re-ordered,0.0,ok,,2,0,1,0,as expected
+5X72_P69,negative: mirror-image pose,24.1896,ok,,2,0,1,1,as expected
+5X72_P69,negative: one heavy atom deleted,,composition_mismatch,pose minus reference: O-1,0,,0,0,as expected
+5X72_P69,negative: two carbons on the same position,,duplicated_atoms,two pose atoms closer than 0.5 A,0,,0,0,as expected
+6O0K_LBM,positive: crystal ligand via Meeko PDBQT,0.0,ok,,64,0,0,0,as expected
+6O0K_LBM,positive: reference atoms re-ordered,0.0,ok,,64,0,0,0,as expected
+6O0K_LBM,negative: mirror-image pose,31.0226,ok,,64,0,0,0,as expected
+6O0K_LBM,negative: one heavy atom deleted,,composition_mismatch,pose minus reference: C-1,0,,0,0,as expected
+6O0K_LBM,negative: two carbons on the same position,,duplicated_atoms,two pose atoms closer than 0.5 A,0,,0,0,as expected
+5X72_P59/P69,negative: P59 pose vs P69 reference (real enantiomer pair),9.4183,ok,,2,0,1,1,as expected
+5X72_P59/3MXF_JQ1,negative: pose of another complex,,composition_mismatch,"pose minus reference: C-3,F+1,N-2,O-1,Cl-1,S-1",0,,0,0,as expected

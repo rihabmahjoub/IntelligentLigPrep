@@ -1,0 +1,375 @@
+/tmp/claude-0/-home-claude/9c979df4-4363-536c-a098-3156b35f851e/scratchpad/v4/IntelligentLigPrep/benchmarks/../ligprep/core.py:28: DeprecationWarning: rdkit.Chem.EnumerateStereoisomers is deprecated, please use rdkit.Chem.rdEnumerateStereoisomers instead.
+  from rdkit.Chem.EnumerateStereoisomers import EnumerateStereoisomers, StereoEnumerationOptions   # noqa: deprecated path, still the working one in RDKit 2026.09
+[prep] 313 jobs
+[prep] 1UW6_NCT canonical ILP_default 1 1 0.052 
+[prep] 1UW6_NCT canonical ILP_default 2 1 0.021 
+[prep] 1UW6_NCT canonical ILP_protomer 1 1 0.021 
+[prep] 1UW6_NCT canonical ILP_protomer 2 1 0.02 
+[prep] 1UW6_NCT canonical ILP_tautomer 1 1 0.02 
+[prep] 1UW6_NCT canonical ILP_tautomer 2 1 0.02 
+[prep] 1UW6_NCT canonical ILP_stereo 1 1 0.02 
+[prep] 1UW6_NCT canonical ILP_stereo 2 1 0.02 
+[prep] 1UW6_NCT canonical ILP_combined 1 1 0.02 
+[prep] 1UW6_NCT canonical ILP_combined 2 1 0.02 
+[prep] 1UW6_NCT canonical RDKit_Meeko_naive 1 1 0.013 
+[prep] 1UW6_NCT canonical RDKit_Meeko_naive 2 1 0.013 
+[prep] 1UW6_NCT canonical OpenBabel 1 1 0.578 
+[prep] 1UW6_NCT canonical OpenBabel 2 1 0.094 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 1UW6_NCT canonical GypsumDL_Meeko 1 8 1.25 
+[prep] 1UW6_NCT canonical GypsumDL_Meeko 2 8 0.87 
+[prep] 1UW6_NCT randomised_order ILP_default 1 1 0.02 
+[prep] 1UW6_NCT randomised_order ILP_protomer 1 1 0.019 
+[prep] 1UW6_NCT randomised_order ILP_tautomer 1 1 0.019 
+[prep] 1UW6_NCT randomised_order ILP_stereo 1 1 0.019 
+[prep] 1UW6_NCT randomised_order ILP_combined 1 1 0.019 
+[prep] 1UW6_NCT randomised_order RDKit_Meeko_naive 1 1 0.012 
+[prep] 1UW6_NCT randomised_order OpenBabel 1 1 0.136 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 1UW6_NCT randomised_order GypsumDL_Meeko 1 8 1.336 
+[prep] 1UW6_NCT salt_form ILP_default 1 1 0.022 
+[prep] 1UW6_NCT salt_form ILP_protomer 1 1 0.033 
+[prep] 1UW6_NCT salt_form ILP_tautomer 1 1 0.032 
+[prep] 1UW6_NCT salt_form ILP_stereo 1 1 0.032 
+[prep] 1UW6_NCT salt_form ILP_combined 1 1 0.032 
+[prep] 1UW6_NCT salt_form RDKit_Meeko_naive 1 0 0.012 ValueError: RDKit molecule has 2 fragments. Must have 1.
+[prep] 1UW6_NCT salt_form OpenBabel 1 1 0.086 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 1UW6_NCT salt_form GypsumDL_Meeko 1 8 0.828 
+[prep] 1UW6_NCT stereo_stripped ILP_default 1 1 0.023 
+[prep] 1UW6_NCT stereo_stripped ILP_protomer 1 1 0.019 
+[prep] 1UW6_NCT stereo_stripped ILP_tautomer 1 1 0.02 
+[prep] 1UW6_NCT stereo_stripped ILP_stereo 1 2 0.034 
+[prep] 1UW6_NCT stereo_stripped ILP_combined 1 2 0.033 
+[prep] 1UW6_NCT stereo_stripped RDKit_Meeko_naive 1 1 0.011 
+[prep] 1UW6_NCT stereo_stripped OpenBabel 1 1 0.085 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 1UW6_NCT stereo_stripped GypsumDL_Meeko 1 8 1.322 
+[prep] 1UW6_NCT crystal Crystal_control 1 1 0.002 
+[prep] 2HYY_STI canonical ILP_default 1 1 0.125 
+[prep] 2HYY_STI canonical ILP_default 2 1 0.124 
+[prep] 2HYY_STI canonical ILP_protomer 1 4 0.432 
+[prep] 2HYY_STI canonical ILP_protomer 2 4 0.407 
+[prep] 2HYY_STI canonical ILP_tautomer 1 1 0.127 
+[prep] 2HYY_STI canonical ILP_tautomer 2 1 0.122 
+[prep] 2HYY_STI canonical ILP_stereo 1 1 0.12 
+[prep] 2HYY_STI canonical ILP_stereo 2 1 0.122 
+[prep] 2HYY_STI canonical ILP_combined 1 4 0.409 
+[prep] 2HYY_STI canonical ILP_combined 2 4 0.405 
+[prep] 2HYY_STI canonical RDKit_Meeko_naive 1 1 0.093 
+[prep] 2HYY_STI canonical RDKit_Meeko_naive 2 1 0.097 
+[prep] 2HYY_STI canonical OpenBabel 1 1 0.248 
+[prep] 2HYY_STI canonical OpenBabel 2 1 0.224 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 2HYY_STI canonical GypsumDL_Meeko 1 8 26.528 
+[prep] 2HYY_STI canonical GypsumDL_Meeko 2 8 25.37 
+[prep] 2HYY_STI randomised_order ILP_default 1 1 0.12 
+[prep] 2HYY_STI randomised_order ILP_protomer 1 4 0.398 
+[prep] 2HYY_STI randomised_order ILP_tautomer 1 1 0.121 
+[prep] 2HYY_STI randomised_order ILP_stereo 1 1 0.121 
+[prep] 2HYY_STI randomised_order ILP_combined 1 4 0.409 
+[prep] 2HYY_STI randomised_order RDKit_Meeko_naive 1 1 0.086 
+[prep] 2HYY_STI randomised_order OpenBabel 1 1 0.191 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 2HYY_STI randomised_order GypsumDL_Meeko 1 8 26.576 
+[prep] 2HYY_STI salt_form ILP_default 1 1 0.125 
+[prep] 2HYY_STI salt_form ILP_protomer 1 4 0.403 
+[prep] 2HYY_STI salt_form ILP_tautomer 1 1 0.143 
+[prep] 2HYY_STI salt_form ILP_stereo 1 1 0.121 
+[prep] 2HYY_STI salt_form ILP_combined 1 4 0.404 
+[prep] 2HYY_STI salt_form RDKit_Meeko_naive 1 0 0.119 ValueError: RDKit molecule has 2 fragments. Must have 1.
+[prep] 2HYY_STI salt_form OpenBabel 1 1 0.459 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 2HYY_STI salt_form GypsumDL_Meeko 1 8 25.394 
+[prep] 2HYY_STI crystal Crystal_control 1 1 0.003 
+[prep] 3MXF_JQ1 canonical ILP_default 1 1 0.07 
+[prep] 3MXF_JQ1 canonical ILP_default 2 1 0.07 
+[prep] 3MXF_JQ1 canonical ILP_protomer 1 1 0.072 
+[prep] 3MXF_JQ1 canonical ILP_protomer 2 1 0.069 
+[prep] 3MXF_JQ1 canonical ILP_tautomer 1 1 0.069 
+[prep] 3MXF_JQ1 canonical ILP_tautomer 2 1 0.072 
+[prep] 3MXF_JQ1 canonical ILP_stereo 1 1 0.071 
+[prep] 3MXF_JQ1 canonical ILP_stereo 2 1 0.069 
+[prep] 3MXF_JQ1 canonical ILP_combined 1 1 0.069 
+[prep] 3MXF_JQ1 canonical ILP_combined 2 1 0.069 
+[prep] 3MXF_JQ1 canonical RDKit_Meeko_naive 1 1 0.053 
+[prep] 3MXF_JQ1 canonical RDKit_Meeko_naive 2 1 0.053 
+[prep] 3MXF_JQ1 canonical OpenBabel 1 1 0.204 
+[prep] 3MXF_JQ1 canonical OpenBabel 2 1 0.159 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 3MXF_JQ1 canonical GypsumDL_Meeko 1 8 5.979 
+[prep] 3MXF_JQ1 canonical GypsumDL_Meeko 2 8 5.84 
+[prep] 3MXF_JQ1 randomised_order ILP_default 1 1 0.069 
+[prep] 3MXF_JQ1 randomised_order ILP_protomer 1 1 0.069 
+[prep] 3MXF_JQ1 randomised_order ILP_tautomer 1 1 0.069 
+[prep] 3MXF_JQ1 randomised_order ILP_stereo 1 1 0.069 
+[prep] 3MXF_JQ1 randomised_order ILP_combined 1 1 0.069 
+[prep] 3MXF_JQ1 randomised_order RDKit_Meeko_naive 1 1 0.058 
+[prep] 3MXF_JQ1 randomised_order OpenBabel 1 1 0.191 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 3MXF_JQ1 randomised_order GypsumDL_Meeko 1 8 6.066 
+[prep] 3MXF_JQ1 stereo_stripped ILP_default 1 1 0.067 
+[prep] 3MXF_JQ1 stereo_stripped ILP_protomer 1 1 0.067 
+[prep] 3MXF_JQ1 stereo_stripped ILP_tautomer 1 1 0.067 
+[prep] 3MXF_JQ1 stereo_stripped ILP_stereo 1 2 0.131 
+[prep] 3MXF_JQ1 stereo_stripped ILP_combined 1 2 0.133 
+[prep] 3MXF_JQ1 stereo_stripped RDKit_Meeko_naive 1 1 0.052 
+[prep] 3MXF_JQ1 stereo_stripped OpenBabel 1 1 0.185 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 3MXF_JQ1 stereo_stripped GypsumDL_Meeko 1 8 10.932 
+[prep] 3MXF_JQ1 crystal Crystal_control 1 1 0.002 
+[prep] 1M17_AQ4 canonical ILP_default 1 1 0.059 
+[prep] 1M17_AQ4 canonical ILP_default 2 1 0.056 
+[prep] 1M17_AQ4 canonical ILP_protomer 1 1 0.058 
+[prep] 1M17_AQ4 canonical ILP_protomer 2 1 0.057 
+[prep] 1M17_AQ4 canonical ILP_tautomer 1 1 0.06 
+[prep] 1M17_AQ4 canonical ILP_tautomer 2 1 0.058 
+[prep] 1M17_AQ4 canonical ILP_stereo 1 1 0.058 
+[prep] 1M17_AQ4 canonical ILP_stereo 2 1 0.057 
+[prep] 1M17_AQ4 canonical ILP_combined 1 1 0.057 
+[prep] 1M17_AQ4 canonical ILP_combined 2 1 0.063 
+[prep] 1M17_AQ4 canonical RDKit_Meeko_naive 1 1 0.042 
+[prep] 1M17_AQ4 canonical RDKit_Meeko_naive 2 1 0.042 
+[prep] 1M17_AQ4 canonical OpenBabel 1 1 0.192 
+[prep] 1M17_AQ4 canonical OpenBabel 2 1 0.183 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 1M17_AQ4 canonical GypsumDL_Meeko 1 5 8.658 
+[prep] 1M17_AQ4 canonical GypsumDL_Meeko 2 5 8.421 
+[prep] 1M17_AQ4 randomised_order ILP_default 1 1 0.059 
+[prep] 1M17_AQ4 randomised_order ILP_protomer 1 1 0.06 
+[prep] 1M17_AQ4 randomised_order ILP_tautomer 1 1 0.058 
+[prep] 1M17_AQ4 randomised_order ILP_stereo 1 1 0.057 
+[prep] 1M17_AQ4 randomised_order ILP_combined 1 1 0.057 
+[prep] 1M17_AQ4 randomised_order RDKit_Meeko_naive 1 1 0.058 
+[prep] 1M17_AQ4 randomised_order OpenBabel 1 1 0.179 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 1M17_AQ4 randomised_order GypsumDL_Meeko 1 5 8.331 
+[prep] 1M17_AQ4 crystal Crystal_control 1 1 0.002 
+[prep] 5LOF_70R canonical ILP_default 1 1 0.247 
+[prep] 5LOF_70R canonical ILP_default 2 1 0.251 
+[prep] 5LOF_70R canonical ILP_protomer 1 4 1.044 
+[prep] 5LOF_70R canonical ILP_protomer 2 4 1.024 
+[prep] 5LOF_70R canonical ILP_tautomer 1 2 0.537 
+[prep] 5LOF_70R canonical ILP_tautomer 2 2 0.569 
+[prep] 5LOF_70R canonical ILP_stereo 1 1 0.249 
+[prep] 5LOF_70R canonical ILP_stereo 2 1 0.245 
+[prep] 5LOF_70R canonical ILP_combined 1 8 1.986 
+[prep] 5LOF_70R canonical ILP_combined 2 8 1.968 
+[prep] 5LOF_70R canonical RDKit_Meeko_naive 1 1 0.218 
+[prep] 5LOF_70R canonical RDKit_Meeko_naive 2 1 0.226 
+[prep] 5LOF_70R canonical OpenBabel 1 1 0.339 
+[prep] 5LOF_70R canonical OpenBabel 2 1 0.365 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 5LOF_70R canonical GypsumDL_Meeko 1 8 20.61 
+[prep] 5LOF_70R canonical GypsumDL_Meeko 2 8 20.189 
+[prep] 5LOF_70R randomised_order ILP_default 1 1 0.247 
+[prep] 5LOF_70R randomised_order ILP_protomer 1 4 1.116 
+[prep] 5LOF_70R randomised_order ILP_tautomer 1 2 0.547 
+[prep] 5LOF_70R randomised_order ILP_stereo 1 1 0.258 
+[prep] 5LOF_70R randomised_order ILP_combined 1 8 2.14 
+[prep] 5LOF_70R randomised_order RDKit_Meeko_naive 1 1 0.351 
+[prep] 5LOF_70R randomised_order OpenBabel 1 1 0.306 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 5LOF_70R randomised_order GypsumDL_Meeko 1 8 20.851 
+[prep] 5LOF_70R salt_form ILP_default 1 1 0.241 
+[prep] 5LOF_70R salt_form ILP_protomer 1 4 1.01 
+[prep] 5LOF_70R salt_form ILP_tautomer 1 2 0.528 
+[prep] 5LOF_70R salt_form ILP_stereo 1 1 0.241 
+[prep] 5LOF_70R salt_form ILP_combined 1 8 1.965 
+[prep] 5LOF_70R salt_form RDKit_Meeko_naive 1 0 0.098 ValueError: RDKit molecule has 2 fragments. Must have 1.
+[prep] 5LOF_70R salt_form OpenBabel 1 1 0.231 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 5LOF_70R salt_form GypsumDL_Meeko 1 8 20.58 
+[prep] 5LOF_70R stereo_stripped ILP_default 1 1 0.259 
+[prep] 5LOF_70R stereo_stripped ILP_protomer 1 4 0.993 
+[prep] 5LOF_70R stereo_stripped ILP_tautomer 1 2 0.537 
+[prep] 5LOF_70R stereo_stripped ILP_stereo 1 2 0.508 
+[prep] 5LOF_70R stereo_stripped ILP_combined 1 8 2.144 
+[prep] 5LOF_70R stereo_stripped RDKit_Meeko_naive 1 1 0.206 
+[prep] 5LOF_70R stereo_stripped OpenBabel 1 1 0.339 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 5LOF_70R stereo_stripped GypsumDL_Meeko 1 8 41.218 
+[prep] 5LOF_70R crystal Crystal_control 1 1 0.003 
+[prep] 4LVT_1XJ canonical ILP_default 1 1 0.439 
+[prep] 4LVT_1XJ canonical ILP_default 2 1 0.429 
+[prep] 4LVT_1XJ canonical ILP_protomer 1 4 1.9 
+[prep] 4LVT_1XJ canonical ILP_protomer 2 4 1.898 
+[prep] 4LVT_1XJ canonical ILP_tautomer 1 1 0.426 
+[prep] 4LVT_1XJ canonical ILP_tautomer 2 1 0.461 
+[prep] 4LVT_1XJ canonical ILP_stereo 1 1 0.445 
+[prep] 4LVT_1XJ canonical ILP_stereo 2 1 0.458 
+[prep] 4LVT_1XJ canonical ILP_combined 1 4 1.892 
+[prep] 4LVT_1XJ canonical ILP_combined 2 4 1.88 
+[prep] 4LVT_1XJ canonical RDKit_Meeko_naive 1 1 0.381 
+[prep] 4LVT_1XJ canonical RDKit_Meeko_naive 2 1 0.38 
+[prep] 4LVT_1XJ canonical OpenBabel 1 1 0.359 
+[prep] 4LVT_1XJ canonical OpenBabel 2 1 0.417 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 4LVT_1XJ canonical GypsumDL_Meeko 1 8 41.179 
+[prep] 4LVT_1XJ canonical GypsumDL_Meeko 2 8 40.656 
+[prep] 4LVT_1XJ randomised_order ILP_default 1 1 0.446 
+[prep] 4LVT_1XJ randomised_order ILP_protomer 1 4 2.008 
+[prep] 4LVT_1XJ randomised_order ILP_tautomer 1 1 0.416 
+[prep] 4LVT_1XJ randomised_order ILP_stereo 1 1 0.423 
+[prep] 4LVT_1XJ randomised_order ILP_combined 1 4 1.925 
+[prep] 4LVT_1XJ randomised_order RDKit_Meeko_naive 1 1 0.577 
+[prep] 4LVT_1XJ randomised_order OpenBabel 1 1 0.376 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 4LVT_1XJ randomised_order GypsumDL_Meeko 1 8 40.933 
+[prep] 4LVT_1XJ salt_form ILP_default 1 1 0.444 
+[prep] 4LVT_1XJ salt_form ILP_protomer 1 4 1.965 
+[prep] 4LVT_1XJ salt_form ILP_tautomer 1 1 0.438 
+[prep] 4LVT_1XJ salt_form ILP_stereo 1 1 0.433 
+[prep] 4LVT_1XJ salt_form ILP_combined 1 4 1.968 
+[prep] 4LVT_1XJ salt_form RDKit_Meeko_naive 1 0 0.179 ValueError: RDKit molecule has 2 fragments. Must have 1.
+[prep] 4LVT_1XJ salt_form OpenBabel 1 1 0.168 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 4LVT_1XJ salt_form GypsumDL_Meeko 1 8 42.107 
+[prep] 4LVT_1XJ stereo_stripped ILP_default 1 1 0.499 
+[prep] 4LVT_1XJ stereo_stripped ILP_protomer 1 4 1.794 
+[prep] 4LVT_1XJ stereo_stripped ILP_tautomer 1 1 0.49 
+[prep] 4LVT_1XJ stereo_stripped ILP_stereo 1 2 0.866 
+[prep] 4LVT_1XJ stereo_stripped ILP_combined 1 8 3.764 
+[prep] 4LVT_1XJ stereo_stripped RDKit_Meeko_naive 1 1 0.426 
+[prep] 4LVT_1XJ stereo_stripped OpenBabel 1 1 0.363 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 4LVT_1XJ stereo_stripped GypsumDL_Meeko 1 8 77.129 
+[prep] 4LVT_1XJ crystal Crystal_control 1 1 0.004 
+[prep] 6O0K_LBM canonical ILP_default 1 1 0.38 
+[prep] 6O0K_LBM canonical ILP_default 2 1 0.395 
+[prep] 6O0K_LBM canonical ILP_protomer 1 2 0.734 
+[prep] 6O0K_LBM canonical ILP_protomer 2 2 0.742 
+[prep] 6O0K_LBM canonical ILP_tautomer 1 2 0.748 
+[prep] 6O0K_LBM canonical ILP_tautomer 2 2 0.722 
+[prep] 6O0K_LBM canonical ILP_stereo 1 1 0.353 
+[prep] 6O0K_LBM canonical ILP_stereo 2 1 0.36 
+[prep] 6O0K_LBM canonical ILP_combined 1 6 2.492 
+[prep] 6O0K_LBM canonical ILP_combined 2 6 2.707 
+[prep] 6O0K_LBM canonical RDKit_Meeko_naive 1 1 0.392 
+[prep] 6O0K_LBM canonical RDKit_Meeko_naive 2 1 0.344 
+[prep] 6O0K_LBM canonical OpenBabel 1 1 0.389 
+[prep] 6O0K_LBM canonical OpenBabel 2 1 0.312 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 6O0K_LBM canonical GypsumDL_Meeko 1 8 32.048 
+[prep] 6O0K_LBM canonical GypsumDL_Meeko 2 8 31.29 
+[prep] 6O0K_LBM randomised_order ILP_default 1 1 0.514 
+[prep] 6O0K_LBM randomised_order ILP_protomer 1 2 0.721 
+[prep] 6O0K_LBM randomised_order ILP_tautomer 1 2 0.749 
+[prep] 6O0K_LBM randomised_order ILP_stereo 1 1 0.387 
+[prep] 6O0K_LBM randomised_order ILP_combined 1 6 2.411 
+[prep] 6O0K_LBM randomised_order RDKit_Meeko_naive 1 1 0.329 
+[prep] 6O0K_LBM randomised_order OpenBabel 1 1 0.299 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 6O0K_LBM randomised_order GypsumDL_Meeko 1 8 32.713 
+[prep] 6O0K_LBM salt_form ILP_default 1 1 0.355 
+[prep] 6O0K_LBM salt_form ILP_protomer 1 2 0.801 
+[prep] 6O0K_LBM salt_form ILP_tautomer 1 2 1.043 
+[prep] 6O0K_LBM salt_form ILP_stereo 1 1 0.441 
+[prep] 6O0K_LBM salt_form ILP_combined 1 6 2.56 
+[prep] 6O0K_LBM salt_form RDKit_Meeko_naive 1 0 0.1 ValueError: RDKit molecule has 2 fragments. Must have 1.
+[prep] 6O0K_LBM salt_form OpenBabel 1 1 0.434 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 6O0K_LBM salt_form GypsumDL_Meeko 1 8 34.313 
+[prep] 6O0K_LBM crystal Crystal_control 1 1 0.007 
+[prep] 5X72_P59 canonical ILP_default 1 1 0.062 
+[prep] 5X72_P59 canonical ILP_default 2 1 0.062 
+[prep] 5X72_P59 canonical ILP_protomer 1 1 0.06 
+[prep] 5X72_P59 canonical ILP_protomer 2 1 0.058 
+[prep] 5X72_P59 canonical ILP_tautomer 1 2 0.107 
+[prep] 5X72_P59 canonical ILP_tautomer 2 2 0.107 
+[prep] 5X72_P59 canonical ILP_stereo 1 1 0.057 
+[prep] 5X72_P59 canonical ILP_stereo 2 1 0.058 
+[prep] 5X72_P59 canonical ILP_combined 1 2 0.107 
+[prep] 5X72_P59 canonical ILP_combined 2 2 0.106 
+[prep] 5X72_P59 canonical RDKit_Meeko_naive 1 1 0.037 
+[prep] 5X72_P59 canonical RDKit_Meeko_naive 2 1 0.038 
+[prep] 5X72_P59 canonical OpenBabel 1 1 0.177 
+[prep] 5X72_P59 canonical OpenBabel 2 1 0.179 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 5X72_P59 canonical GypsumDL_Meeko 1 8 1.608 
+[prep] 5X72_P59 canonical GypsumDL_Meeko 2 8 1.603 
+[prep] 5X72_P59 randomised_order ILP_default 1 1 0.038 
+[prep] 5X72_P59 randomised_order ILP_protomer 1 1 0.038 
+[prep] 5X72_P59 randomised_order ILP_tautomer 1 2 0.071 
+[prep] 5X72_P59 randomised_order ILP_stereo 1 1 0.038 
+[prep] 5X72_P59 randomised_order ILP_combined 1 2 0.075 
+[prep] 5X72_P59 randomised_order RDKit_Meeko_naive 1 1 0.024 
+[prep] 5X72_P59 randomised_order OpenBabel 1 1 0.122 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 5X72_P59 randomised_order GypsumDL_Meeko 1 8 1.642 
+[prep] 5X72_P59 stereo_stripped ILP_default 1 1 0.043 
+[prep] 5X72_P59 stereo_stripped ILP_protomer 1 1 0.04 
+[prep] 5X72_P59 stereo_stripped ILP_tautomer 1 2 0.074 
+[prep] 5X72_P59 stereo_stripped ILP_stereo 1 2 0.075 
+[prep] 5X72_P59 stereo_stripped ILP_combined 1 4 0.133 
+[prep] 5X72_P59 stereo_stripped RDKit_Meeko_naive 1 1 0.027 
+[prep] 5X72_P59 stereo_stripped OpenBabel 1 1 0.155 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 5X72_P59 stereo_stripped GypsumDL_Meeko 1 8 3.314 
+[prep] 5X72_P59 crystal Crystal_control 1 1 0.003 
+[prep] 5X72_P69 canonical ILP_default 1 1 0.062 
+[prep] 5X72_P69 canonical ILP_default 2 1 0.06 
+[prep] 5X72_P69 canonical ILP_protomer 1 1 0.06 
+[prep] 5X72_P69 canonical ILP_protomer 2 1 0.061 
+[prep] 5X72_P69 canonical ILP_tautomer 1 2 0.109 
+[prep] 5X72_P69 canonical ILP_tautomer 2 2 0.11 
+[prep] 5X72_P69 canonical ILP_stereo 1 1 0.06 
+[prep] 5X72_P69 canonical ILP_stereo 2 1 0.06 
+[prep] 5X72_P69 canonical ILP_combined 1 2 0.082 
+[prep] 5X72_P69 canonical ILP_combined 2 2 0.087 
+[prep] 5X72_P69 canonical RDKit_Meeko_naive 1 1 0.03 
+[prep] 5X72_P69 canonical RDKit_Meeko_naive 2 1 0.035 
+[prep] 5X72_P69 canonical OpenBabel 1 1 0.158 
+[prep] 5X72_P69 canonical OpenBabel 2 1 0.155 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 5X72_P69 canonical GypsumDL_Meeko 1 8 1.64 
+[prep] 5X72_P69 canonical GypsumDL_Meeko 2 8 1.619 
+[prep] 5X72_P69 randomised_order ILP_default 1 1 0.042 
+[prep] 5X72_P69 randomised_order ILP_protomer 1 1 0.04 
+[prep] 5X72_P69 randomised_order ILP_tautomer 1 2 0.071 
+[prep] 5X72_P69 randomised_order ILP_stereo 1 1 0.04 
+[prep] 5X72_P69 randomised_order ILP_combined 1 2 0.07 
+[prep] 5X72_P69 randomised_order RDKit_Meeko_naive 1 1 0.024 
+[prep] 5X72_P69 randomised_order OpenBabel 1 1 0.095 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 5X72_P69 randomised_order GypsumDL_Meeko 1 8 1.773 
+[prep] 5X72_P69 stereo_stripped ILP_default 1 1 0.04 
+[prep] 5X72_P69 stereo_stripped ILP_protomer 1 1 0.039 
+[prep] 5X72_P69 stereo_stripped ILP_tautomer 1 2 0.074 
+[prep] 5X72_P69 stereo_stripped ILP_stereo 1 2 0.069 
+[prep] 5X72_P69 stereo_stripped ILP_combined 1 4 0.129 
+[prep] 5X72_P69 stereo_stripped RDKit_Meeko_naive 1 1 0.026 
+[prep] 5X72_P69 stereo_stripped OpenBabel 1 1 0.168 
+/usr/local/lib/python3.13/site-packages/meeko/molsetup.py:1606: RuntimeWarning: RDKit molecule not labeled as 3D. This warning won't show again.
+  warnings.warn(
+[prep] 5X72_P69 stereo_stripped GypsumDL_Meeko 1 8 2.831 
+[prep] 5X72_P69 crystal Crystal_control 1 1 0.002 
+PREP DONE

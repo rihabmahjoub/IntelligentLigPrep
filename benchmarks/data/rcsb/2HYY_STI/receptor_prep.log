@@ -1,0 +1,24 @@
+Template padding will be used.
+[32m gasteiger charges will be read from template file 
+ [0m
+
+Files written:
+/tmp/claude-0/-home-claude/9c979df4-4363-536c-a098-3156b35f851e/scratchpad/v4/IntelligentLigPrep/benchmarks/data/rcsb/2HYY_STI/rec.pdbqt <-- static (i.e., rigid) receptor input file
+No template matched for residue_key='A:274'
+tried 6 templates for residue_key='A:274'excess_H_ok=False
+LYS        heavy_miss=0 heavy_excess=0 H_excess=[] bond_miss={0} bond_excess={12}
+NLYS       heavy_miss=0 heavy_excess=0 H_excess=[] bond_miss={0} bond_excess={4, 14}
+CLYS       heavy_miss=1 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess={13}
+LYN        heavy_miss=0 heavy_excess=0 H_excess=[18] bond_miss={0} bond_excess={12}
+NLYN       heavy_miss=0 heavy_excess=0 H_excess=[20] bond_miss={0} bond_excess={4, 14}
+CLYN       heavy_miss=1 heavy_excess=0 H_excess=[19] bond_miss=set() bond_excess={13}
+
+matched with excess inter-residue bond(s): A:274
+No template matched for residue_key='A:277'
+tried 3 templates for residue_key='A:277'excess_H_ok=False
+THR        heavy_miss=0 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess={12}
+NTHR       heavy_miss=0 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess={4, 14}
+CTHR       heavy_miss=1 heavy_excess=0 H_excess=[] bond_miss=set() bond_excess={1, 13}
+
+matched with excess inter-residue bond(s): A:277
+- Template matching failed for: ['A:274', 'A:277'] Ignored due to allow_bad_res.

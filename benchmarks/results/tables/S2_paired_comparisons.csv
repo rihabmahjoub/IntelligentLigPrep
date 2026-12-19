@@ -1,0 +1,8 @@
+comparator,n_cases,entry_level_default_only,entry_level_comparator_only,entry_level_sign_p,n_entries,excl_5X72_default_only,excl_5X72_comparator_only,excl_5X72_sign_p,n_excl_5X72,default_only_success,comparator_only_success,exact_sign_test_p,wilcoxon_p_rmsd,median_rmsd_diff_comparator_minus_default
+ILP_protomer,9,1,0,1.0,8,1,0,1.0,7,1,0,1.0,0.438,0.0
+ILP_tautomer,9,1,0,1.0,8,1,0,1.0,7,1,0,1.0,0.375,-0.01
+ILP_stereo,9,0,0,1.0,8,0,0,1.0,7,0,0,1.0,0.25,0.0
+ILP_combined,9,2,0,0.5,8,2,0,0.5,7,2,0,0.5,0.945,0.0
+RDKit_Meeko_naive,9,1,1,1.0,8,1,1,1.0,7,1,1,1.0,0.375,0.0
+GypsumDL_Meeko,9,2,1,1.0,8,1,1,1.0,7,2,1,1.0,0.57,0.28
+OpenBabel,9,2,1,1.0,8,2,1,1.0,7,3,2,1.0,0.652,0.1

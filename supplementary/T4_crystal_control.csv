@@ -1,0 +1,10 @@
+complex,arm,n_seeds,n_success,median_rmsd,min_rmsd,max_rmsd,n_failed_jobs,case_success,seed_concordant
+1M17_AQ4,Crystal_control,3,0,5.842,5.756,5.966,0,0,1
+1UW6_NCT,Crystal_control,3,3,1.636,1.632,1.639,0,1,1
+2HYY_STI,Crystal_control,3,3,1.27,1.263,1.305,0,1,1
+3MXF_JQ1,Crystal_control,3,3,0.449,0.381,0.463,0,1,1
+4LVT_1XJ,Crystal_control,3,3,1.817,1.808,1.838,0,1,1
+5LOF_70R,Crystal_control,3,0,3.349,3.102,3.966,0,0,1
+5X72_P59,Crystal_control,3,3,0.467,0.45,0.483,0,1,1
+5X72_P69,Crystal_control,3,3,0.658,0.639,0.666,0,1,1
+6O0K_LBM,Crystal_control,3,3,0.585,0.576,0.596,0,1,1

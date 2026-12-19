@@ -1,0 +1,10 @@
+complex_id,pdb_id,ligand_resname,ligand_chain,ligand_seqid,receptor_chains,receptor_residue_range,target,target_family,ligand,disease_context,role,note
+1UW6_NCT,1UW6,NCT,A,1208,A;B,,acetylcholine-binding protein (AChBP),ligand-gated ion channel homologue,nicotine,none (non-oncology control),control,binding site lies between subunits A and B; the entry has 20 polymer chains and 20 NCT copies
+2HYY_STI,2HYY,STI,A,600,A,,ABL1 kinase domain,tyrosine kinase,imatinib,chronic myeloid leukaemia,oncology,ligand copy A/600 paired with protein chain A
+3MXF_JQ1,3MXF,JQ1,A,1,A,,BRD4 first bromodomain,bromodomain (BET),JQ1,NUT carcinoma / haematological and solid tumours,oncology,single copy
+1M17_AQ4,1M17,AQ4,A,999,A,,EGFR kinase domain,tyrosine kinase,erlotinib,non-small-cell lung cancer,oncology,single copy
+5LOF_70R,5LOF,70R,A,401,A,173-321,MCL1 (MCL1 domain of an MBP-MCL1 fusion),BCL-2 family,S63845,haematological malignancies (apoptosis),oncology,only the MCL1 domain (UniProt Q07820 residues 173-321) is used as receptor; the MBP fusion partner is removed
+4LVT_1XJ,4LVT,1XJ,A,301,A,,BCL-2 (BCL-2/BCL-XL chimera),BCL-2 family,navitoclax,CLL / lymphoid malignancies (apoptosis),oncology,ligand copy A/301 paired with protein chain A; same target as 6O0K
+6O0K_LBM,6O0K,LBM,A,301,A,,BCL-2,BCL-2 family,venetoclax,CLL / AML (apoptosis),oncology,two alternate locations A/B; the higher-occupancy one (A; occupancy 0.61) is the reference
+5X72_P59,5X72,P59,A,201,A,,PDE6D (KRAS trafficking),prenyl-binding protein,P59 enantiomer of (rac)-P9,KRAS-driven solid tumours,oncology,both enantiomers in one pocket; ligand case not independent of P69 (same PDB entry)
+5X72_P69,5X72,P69,A,202,A,,PDE6D (KRAS trafficking),prenyl-binding protein,P69 enantiomer of (rac)-P9,KRAS-driven solid tumours,oncology,ligand case not independent of P59 (same PDB entry)

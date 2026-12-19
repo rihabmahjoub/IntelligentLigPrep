@@ -1,0 +1,10 @@
+complex,pdb,resolution_A,ligand,heavy_atoms,ligand_altloc,receptor_chains,receptor_atoms_rebuilt,internal_gaps_not_built,residues_dropped,box_A,covalent,r_free,engineered_or_conflict_residues
+1M17_AQ4,1M17,2.6,AQ4,29,none,A,0,3,0,26.0,0,0.295,5
+1UW6_NCT,1UW6,2.2,NCT,12,none,A+B,0,2,0,22.0,0,0.26533,40
+2HYY_STI,2HYY,2.4,STI,37,none,A,70,3,1,26.0,0,0.267,0
+3MXF_JQ1,3MXF,1.6,JQ1,31,none,A,3,0,0,22.0,0,0.184,1
+4LVT_1XJ,4LVT,2.05,1XJ,65,none,A,0,0,0,35.0,0,0.2219,34
+5LOF_70R,5LOF,2.2,70R,57,none,A,19,1,0,29.0,0,0.23525,9
+5X72_P59,5X72,1.95,P59,24,none,A,4,1,0,22.0,0,0.23142,0
+5X72_P69,5X72,1.95,P69,24,none,A,4,1,0,22.0,0,0.23142,0
+6O0K_LBM,6O0K,1.62,LBM,61,A (occ 0.61),A,3,0,0,29.0,0,0.2024,0

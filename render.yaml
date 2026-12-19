@@ -1,0 +1,9 @@
+# Render Blueprint: Docker web service built from this repository.
+services:
+  - type: web
+    name: intelligentligprep
+    runtime: docker
+    plan: free            # free instances sleep after ~15 min of inactivity (cold start of a few tens of seconds)
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true

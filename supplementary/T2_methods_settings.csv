@@ -1,0 +1,10 @@
+arm,software,preparation_settings,enumeration_performed,states_docked_max,note,seeds_small_medium_ligands_n6,seeds_large_ligands_n3_6O0K_5LOF_4LVT,input_variants_docked
+ILP_default,IntelligentLigPrep 1.0.0,"standardisation (largest fragment, neutralisation); protonation at pH 7.4 via Dimorphite-DL (first state); tautomer as given; stereo reported; RDKit ETKDGv3 + MMFF94 (seeded); Meeko PDBQT [tautomer=as_given, protomer=first, stereo=report]",none,1,default,3,3,"yes (non-large ligands, seed 1)"
+ILP_protomer,IntelligentLigPrep 1.0.0,default + protomer=enumerate,protomers only,<=8,,1,1,no (prepared only)
+ILP_tautomer,IntelligentLigPrep 1.0.0,"default + tautomer=enumerate (RDKit enumerator, max 50; stereo-loss filter)",tautomers only,<=8,,1,1,no (prepared only)
+ILP_stereo,IntelligentLigPrep 1.0.0,default + stereo=enumerate (unspecified centres only; no-op for fully specified inputs),stereo only,<=8,,1,1,no (prepared only)
+ILP_combined,IntelligentLigPrep 1.0.0,"tautomer, protomer and stereo = enumerate",all three,<=8 (truncation flagged),,1,1,no (prepared only)
+RDKit_Meeko_naive,RDKit + Meeko 0.8.0,"MolFromSmiles, AddHs, ETKDG (seeded), MMFF94, Meeko; no standardisation/protonation/stereo handling",none,1,,3,1,"yes (non-large ligands, seed 1)"
+GypsumDL_Meeko,Gypsum-DL 2.1.0 + Meeko 0.8.0,"pH 7.4, <=8 variants, otherwise defaults",Gypsum-DL internal,<=8,,1,1,no (prepared only)
+OpenBabel,Open Babel 3.1.1,"--gen3d, -p 7.4, PDBQT written by Open Babel",none (pH model only),1,,3,1,"yes (non-large ligands, seed 1)"
+Crystal_control,Meeko 0.8.0,crystal-ligand coordinates typed by Meeko (positive control of docking protocol),-,1,,3,3,no (prepared only)

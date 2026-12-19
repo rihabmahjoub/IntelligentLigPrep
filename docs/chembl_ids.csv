@@ -1,0 +1,4 @@
+chembl_id,expected_name_contains,expected_freebase_mw
+CHEMBL941,imatinib,493.62
+CHEMBL1642,imatinib mesylate,
+CHEMBL25,aspirin,180.16

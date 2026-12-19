@@ -1,0 +1,15 @@
+{
+ "control_valid_cases": [
+  "1UW6_NCT",
+  "2HYY_STI",
+  "3MXF_JQ1",
+  "4LVT_1XJ",
+  "5X72_P59",
+  "5X72_P69",
+  "6O0K_LBM"
+ ],
+ "control_failed_cases": [
+  "1M17_AQ4",
+  "5LOF_70R"
+ ]
+}

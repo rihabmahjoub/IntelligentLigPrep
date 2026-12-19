@@ -1,0 +1,97 @@
+{
+ "complex_id": "1M17_AQ4",
+ "pdb_id": "1M17",
+ "ligand": "AQ4",
+ "ligand_chain": "A",
+ "altloc": "\u0000",
+ "ligand_smiles_from_entry": "C#Cc1cccc(Nc2ncnc3cc(OCCOC)c(OCCOC)cc23)c1",
+ "heavy_atoms": 29,
+ "ccd_net_charge": 0,
+ "reference_neutralised_from_ccd_cation": false,
+ "reference_formal_charge": 0,
+ "receptor_chains": [
+  "A"
+ ],
+ "missing_heavy_atoms_rebuilt": 0,
+ "internal_gaps_not_built": 3,
+ "ligand_identity": {
+  "ccd_formula": "C22 H23 N3 O4",
+  "ccd_name": "[6,7-BIS(2-METHOXY-ETHOXY)QUINAZOLINE-4-YL]-(3-ETHYNYLPHENYL)AMINE",
+  "heavy_atoms_expected": 29,
+  "heavy_atoms_in_entry": 29,
+  "heavy_atom_composition_match": true,
+  "ccd_descriptor_in_entry": false,
+  "max_bond_length_deviation_from_covalent_radii_A": 0.318,
+  "n_components_in_graph": 1,
+  "inchi_entry": "InChI=1S/C22H23N3O4/c1-4-16-6-5-7-17(12-16)25-22-18-13-20(28-10-8-26-2)21(29-11-9-27-3)14-19(18)23-15-24-22/h1,5-7,12-15H,8-11H2,2-3H3,(H,23,24,25)"
+ },
+ "entry_metadata": {
+  "title": "Epidermal Growth Factor Receptor tyrosine kinase domain with 4-anilinoquinazoline inhibitor erlotinib",
+  "method": "X-RAY DIFFRACTION",
+  "resolution": 2.6,
+  "deposited": "2002-06-17",
+  "r_free": "0.295",
+  "r_work": "0.251",
+  "space_group": "I 2 3",
+  "polymer_entities": [
+   {
+    "name": "1",
+    "n_seqres": 333
+   }
+  ],
+  "uniprot": [
+   {
+    "db": "UNP",
+    "acc": "P00533"
+   }
+  ],
+  "seq_differences": [
+   {
+    "chain": "A",
+    "res": "GLY",
+    "num": "666",
+    "details": "cloning artifact"
+   },
+   {
+    "chain": "A",
+    "res": "SER",
+    "num": "667",
+    "details": "cloning artifact"
+   },
+   {
+    "chain": "A",
+    "res": "HIS",
+    "num": "668",
+    "details": "cloning artifact"
+   },
+   {
+    "chain": "A",
+    "res": "MET",
+    "num": "669",
+    "details": "cloning artifact"
+   },
+   {
+    "chain": "A",
+    "res": "ALA",
+    "num": "670",
+    "details": "cloning artifact"
+   }
+  ],
+  "covalent_links_to_ligand": 0
+ },
+ "other_chain_contacts_excluded_atoms_4p5A": {},
+ "symmetry_mate_contacts_excluded_atoms_4p5A": 0,
+ "residues_outside_range_removed": 0,
+ "ligand_altlocs": "\u0000",
+ "ligand_mean_occupancy": 1.0,
+ "box": 26,
+ "centre": [
+  22.014,
+  0.253,
+  52.794
+ ],
+ "residues_dropped": [],
+ "receptor_pdbqt_written": true,
+ "terminal_OXT_removed": 1,
+ "resolution": 2.6
+}

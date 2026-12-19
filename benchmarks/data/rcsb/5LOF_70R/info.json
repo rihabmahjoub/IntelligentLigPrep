@@ -1,0 +1,125 @@
+{
+ "complex_id": "5LOF_70R",
+ "pdb_id": "5LOF",
+ "ligand": "70R",
+ "ligand_chain": "A",
+ "altloc": "\u0000",
+ "ligand_smiles_from_entry": "Cc1c(-c2c(-c3ccc(F)o3)sc3ncnc(O[C@H](Cc4ccccc4OCc4ccnn4CC(F)(F)F)C(=O)O)c23)ccc(OCCN2CCN(C)CC2)c1Cl",
+ "heavy_atoms": 57,
+ "ccd_net_charge": 0,
+ "reference_neutralised_from_ccd_cation": false,
+ "reference_formal_charge": 0,
+ "receptor_chains": [
+  "A"
+ ],
+ "missing_heavy_atoms_rebuilt": 19,
+ "internal_gaps_not_built": 1,
+ "ligand_identity": {
+  "ccd_formula": "C39 H37 Cl F4 N6 O6 S",
+  "ccd_name": "(2~{R})-2-[5-[3-chloranyl-2-methyl-4-[2-(4-methylpiperazin-1-yl)ethoxy]phenyl]-6-(5-fluoranylfuran-2-yl)thieno[2,3-d]pyrimidin-4-yl]oxy-3-[2-[[2-[2,2,2-tris(fluoranyl)ethyl]pyrazol-3-yl]methoxy]phenyl]propanoic acid",
+  "heavy_atoms_expected": 57,
+  "heavy_atoms_in_entry": 57,
+  "heavy_atom_composition_match": true,
+  "ccd_descriptor_in_entry": false,
+  "max_bond_length_deviation_from_covalent_radii_A": 0.168,
+  "n_components_in_graph": 1,
+  "inchi_entry": "InChI=1S/C39H37ClF4N6O6S/c1-23-26(7-8-28(34(23)40)53-18-17-49-15-13-48(2)14-16-49)32-33-36(45-22-46-37(33)57-35(32)29-9-10-31(41)55-29)56-30(38(51)52)19-24-5-3-4-6-27(24)54-20-25-11-12-47-50(25)21-39(42,43)44/h3-12,22,30H,13-21H2,1-2H3,(H,51,52)/t30-/m1/s1"
+ },
+ "entry_metadata": {
+  "title": "Crystal structure of the MBP-MCL1 complex with highly selective and potent inhibitor of MCL1",
+  "method": "X-RAY DIFFRACTION",
+  "resolution": 2.2,
+  "deposited": "2016-08-09",
+  "r_free": "0.23525",
+  "r_work": "0.18107",
+  "space_group": "P 21 21 2",
+  "polymer_entities": [
+   {
+    "name": "1",
+    "n_seqres": 518
+   }
+  ],
+  "uniprot": [
+   {
+    "db": "UNP",
+    "acc": "P0AEY0"
+   },
+   {
+    "db": "UNP",
+    "acc": "Q07820"
+   }
+  ],
+  "seq_differences": [
+   {
+    "chain": "A",
+    "res": "MET",
+    "num": "-196",
+    "details": "initiating methionine"
+   },
+   {
+    "chain": "A",
+    "res": "ALA",
+    "num": "-24",
+    "details": "engineered mutation"
+   },
+   {
+    "chain": "A",
+    "res": "ALA",
+    "num": "-23",
+    "details": "engineered mutation"
+   },
+   {
+    "chain": "A",
+    "res": "ALA",
+    "num": "43",
+    "details": "engineered mutation"
+   },
+   {
+    "chain": "A",
+    "res": "GLY",
+    "num": "171",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "SER",
+    "num": "172",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "ALA",
+    "num": "194",
+    "details": "engineered mutation"
+   },
+   {
+    "chain": "A",
+    "res": "ALA",
+    "num": "197",
+    "details": "engineered mutation"
+   },
+   {
+    "chain": "A",
+    "res": "ALA",
+    "num": "201",
+    "details": "engineered mutation"
+   }
+  ],
+  "covalent_links_to_ligand": 0
+ },
+ "other_chain_contacts_excluded_atoms_4p5A": {},
+ "symmetry_mate_contacts_excluded_atoms_4p5A": 0,
+ "residues_outside_range_removed": 365,
+ "ligand_altlocs": "\u0000",
+ "ligand_mean_occupancy": 1.0,
+ "box": 29,
+ "centre": [
+  -13.246,
+  11.161,
+  -5.791
+ ],
+ "residues_dropped": [],
+ "receptor_pdbqt_written": true,
+ "terminal_OXT_removed": 1,
+ "resolution": 2.2
+}

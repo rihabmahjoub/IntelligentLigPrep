@@ -1,0 +1,9 @@
+arm,identical_on_repeat,identical_canonical_vs_randomised_smiles
+ILP_default,9/9,9/9
+ILP_protomer,9/9,9/9
+ILP_tautomer,9/9,9/9
+ILP_stereo,9/9,9/9
+ILP_combined,9/9,9/9
+RDKit_Meeko_naive,9/9,0/9
+GypsumDL_Meeko,9/9,9/9
+OpenBabel,6/9,0/9

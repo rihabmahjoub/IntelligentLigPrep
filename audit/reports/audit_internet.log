@@ -1,0 +1,35 @@
+[RDKit] WARNING:[18:59:03] WARNING: Proton(s) added/removed
+[RDKit] WARNING:
+[RDKit] WARNING:[18:59:06] WARNING: Charges were rearranged
+[RDKit] WARNING:
+[RDKit] WARNING:[18:59:06] WARNING: Charges were rearranged
+[RDKit] WARNING:
+[PASS] version flask pinned 3.1.3, installed 3.1.3
+[PASS] version rdkit pinned 2026.9.3, installed 2026.9.3
+[PASS] version chembl-webresource-client pinned 0.10.9, installed 0.10.9
+[PASS] version meeko pinned 0.8.0, installed 0.8.0
+[PASS] version gemmi pinned 0.7.5, installed 0.7.5
+[PASS] version dimorphite-dl pinned 2.1.0, installed 2.1.0
+[PASS] version numpy pinned 2.5.3, installed 2.5.3
+[PASS] version scipy pinned 1.18.1, installed 1.18.1
+[PASS] pytest (offline) 26 passed, 1 deselected, 1 warning in 9.07s
+[PASS] removed features absent from code/UI 
+[PASS] descriptors equal direct RDKit calls 9 real ligands, 0 mismatches
+[PASS] every IntelligentLigPrep PDBQT state parses, has valid atom types and a consistent torsion tree 367 ILP states, 0 problems; 288 comparator states listed in prepqc.csv
+[PASS] RMSD atom-mapping audit (positive + negative controls from real crystal ligands) 47 controls, 0 unexpected
+[PASS] raw benchmark files match recorded SHA-256 
+[PASS] frozen benchmark inputs match INPUTS.sha256 26 files (8 original mmCIF); mismatches: none
+[PASS] every reference ligand is complete and matches its CIF formula 9 ligand cases
+[PASS] every manifest complex has its crystal ligand file 
+[PASS] crystal ligand 1UW6_NCT identity vs wwPDB component NCT connectivity True, stereo True
+[PASS] crystal ligand 2HYY_STI identity vs wwPDB component STI connectivity True, stereo True
+[PASS] crystal ligand 3MXF_JQ1 identity vs wwPDB component JQ1 connectivity True, stereo True
+[PASS] crystal ligand 1M17_AQ4 identity vs wwPDB component AQ4 connectivity True, stereo True
+[PASS] crystal ligand 5LOF_70R identity vs wwPDB component 70R connectivity True, stereo True
+[PASS] crystal ligand 4LVT_1XJ identity vs wwPDB component 1XJ connectivity True, stereo True
+[PASS] crystal ligand 6O0K_LBM identity vs wwPDB component LBM connectivity True, stereo True
+[PASS] crystal ligand 5X72_P59 identity vs wwPDB component P59 connectivity True, stereo True
+[PASS] crystal ligand 5X72_P69 identity vs wwPDB component P69 connectivity True, stereo True
+[PASS] ChEMBL CHEMBL941 ChEMBL says 'IMATINIB', mw_freebase 493.62
+[PASS] ChEMBL CHEMBL1642 ChEMBL says 'IMATINIB MESYLATE', mw_freebase 493.62
+[PASS] ChEMBL CHEMBL25 ChEMBL says 'ASPIRIN', mw_freebase 180.16

@@ -1,0 +1,9 @@
+benchmarks
+audit
+docs
+supplementary
+tests
+.git
+**/__pycache__
+chembl_cache.json
+*.md

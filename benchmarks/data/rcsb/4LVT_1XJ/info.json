@@ -1,0 +1,275 @@
+{
+ "complex_id": "4LVT_1XJ",
+ "pdb_id": "4LVT",
+ "ligand": "1XJ",
+ "ligand_chain": "A",
+ "altloc": "\u0000",
+ "ligand_smiles_from_entry": "CC1(C)CCC(c2ccc(Cl)cc2)=C(CN2CCN(c3ccc(C(=O)NS(=O)(=O)c4ccc(N[C@H](CCN5CCOCC5)CSc5ccccc5)c(S(=O)(=O)C(F)(F)F)c4)cc3)CC2)C1",
+ "heavy_atoms": 65,
+ "ccd_net_charge": 0,
+ "reference_neutralised_from_ccd_cation": false,
+ "reference_formal_charge": 0,
+ "receptor_chains": [
+  "A"
+ ],
+ "missing_heavy_atoms_rebuilt": 0,
+ "internal_gaps_not_built": 0,
+ "ligand_identity": {
+  "ccd_formula": "C47 H55 Cl F3 N5 O6 S3",
+  "ccd_name": "4-(4-{[2-(4-chlorophenyl)-5,5-dimethylcyclohex-1-en-1-yl]methyl}piperazin-1-yl)-N-[(4-{[(2R)-4-(morpholin-4-yl)-1-(phenylsulfanyl)butan-2-yl]amino}-3-[(trifluoromethyl)sulfonyl]phenyl)sulfonyl]benzamide",
+  "heavy_atoms_expected": 65,
+  "heavy_atoms_in_entry": 65,
+  "heavy_atom_composition_match": true,
+  "ccd_descriptor_in_entry": false,
+  "max_bond_length_deviation_from_covalent_radii_A": 0.264,
+  "n_components_in_graph": 1,
+  "inchi_entry": "InChI=1S/C47H55ClF3N5O6S3/c1-46(2)20-18-42(34-8-12-37(48)13-9-34)36(31-46)32-55-22-24-56(25-23-55)39-14-10-35(11-15-39)45(57)53-65(60,61)41-16-17-43(44(30-41)64(58,59)47(49,50)51)52-38(19-21-54-26-28-62-29-27-54)33-63-40-6-4-3-5-7-40/h3-17,30,38,52H,18-29,31-33H2,1-2H3,(H,53,57)/t38-/m1/s1"
+ },
+ "entry_metadata": {
+  "title": "Bcl_2-Navitoclax (ABT-263) Complex",
+  "method": "X-RAY DIFFRACTION",
+  "resolution": 2.05,
+  "deposited": "2013-07-26",
+  "r_free": "0.2219",
+  "r_work": "0.1691",
+  "space_group": "P 1 21 1",
+  "polymer_entities": [
+   {
+    "name": "1",
+    "n_seqres": 166
+   }
+  ],
+  "uniprot": [
+   {
+    "db": "UNP",
+    "acc": "P10415"
+   },
+   {
+    "db": "UNP",
+    "acc": "P10415"
+   }
+  ],
+  "seq_differences": [
+   {
+    "chain": "A",
+    "res": "PRO",
+    "num": "2",
+    "details": "engineered mutation"
+   },
+   {
+    "chain": "A",
+    "res": "ASP",
+    "num": "73",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "VAL",
+    "num": "74",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "GLU",
+    "num": "75",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "GLU",
+    "num": "76",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "ASN",
+    "num": "77",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "ARG",
+    "num": "78",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "THR",
+    "num": "79",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "GLU",
+    "num": "80",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "ALA",
+    "num": "81",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "PRO",
+    "num": "82",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "GLU",
+    "num": "83",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "GLY",
+    "num": "84",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "THR",
+    "num": "85",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "GLU",
+    "num": "86",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "SER",
+    "num": "87",
+    "details": "linker"
+   },
+   {
+    "chain": "A",
+    "res": "GLU",
+    "num": "88",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "PRO",
+    "num": "2",
+    "details": "engineered mutation"
+   },
+   {
+    "chain": "B",
+    "res": "ASP",
+    "num": "73",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "VAL",
+    "num": "74",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "GLU",
+    "num": "75",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "GLU",
+    "num": "76",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "ASN",
+    "num": "77",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "ARG",
+    "num": "78",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "THR",
+    "num": "79",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "GLU",
+    "num": "80",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "ALA",
+    "num": "81",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "PRO",
+    "num": "82",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "GLU",
+    "num": "83",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "GLY",
+    "num": "84",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "THR",
+    "num": "85",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "GLU",
+    "num": "86",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "SER",
+    "num": "87",
+    "details": "linker"
+   },
+   {
+    "chain": "B",
+    "res": "GLU",
+    "num": "88",
+    "details": "linker"
+   }
+  ],
+  "covalent_links_to_ligand": 0
+ },
+ "other_chain_contacts_excluded_atoms_4p5A": {},
+ "symmetry_mate_contacts_excluded_atoms_4p5A": 0,
+ "residues_outside_range_removed": 0,
+ "ligand_altlocs": "\u0000",
+ "ligand_mean_occupancy": 1.0,
+ "box": 35,
+ "centre": [
+  7.631,
+  -2.985,
+  -8.722
+ ],
+ "residues_dropped": [],
+ "receptor_pdbqt_written": true,
+ "terminal_OXT_removed": 1,
+ "resolution": 2.05
+}

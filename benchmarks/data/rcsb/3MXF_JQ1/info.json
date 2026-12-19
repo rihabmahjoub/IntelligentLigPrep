@@ -1,0 +1,73 @@
+{
+ "complex_id": "3MXF_JQ1",
+ "pdb_id": "3MXF",
+ "ligand": "JQ1",
+ "ligand_chain": "A",
+ "altloc": "\u0000",
+ "ligand_smiles_from_entry": "Cc1sc2c(c1C)C(c1ccc(Cl)cc1)=N[C@@H](CC(=O)OC(C)(C)C)c1nnc(C)n1-2",
+ "heavy_atoms": 31,
+ "ccd_net_charge": 1,
+ "reference_neutralised_from_ccd_cation": true,
+ "reference_formal_charge": 0,
+ "receptor_chains": [
+  "A"
+ ],
+ "missing_heavy_atoms_rebuilt": 3,
+ "internal_gaps_not_built": 0,
+ "ligand_identity": {
+  "ccd_formula": "C23 H26 Cl N4 O2 S 1",
+  "ccd_name": "(6S)-6-(2-tert-butoxy-2-oxoethyl)-4-(4-chlorophenyl)-2,3,9-trimethyl-6,7-dihydrothieno[3,2-f][1,2,4]triazolo[4,3-a][1,4]diazepin-10-ium",
+  "heavy_atoms_expected": 31,
+  "heavy_atoms_in_entry": 31,
+  "heavy_atom_composition_match": true,
+  "ccd_descriptor_in_entry": false,
+  "max_bond_length_deviation_from_covalent_radii_A": 0.19,
+  "n_components_in_graph": 1,
+  "inchi_entry": "InChI=1S/C23H25ClN4O2S/c1-12-13(2)31-22-19(12)20(15-7-9-16(24)10-8-15)25-17(11-18(29)30-23(4,5)6)21-27-26-14(3)28(21)22/h7-10,17H,11H2,1-6H3/t17-/m0/s1"
+ },
+ "entry_metadata": {
+  "title": "Crystal Structure of the first bromodomain of human BRD4 in complex with the inhibitor JQ1",
+  "method": "X-RAY DIFFRACTION",
+  "resolution": 1.6,
+  "deposited": "2010-05-07",
+  "r_free": "0.184",
+  "r_work": "0.150",
+  "space_group": "P 21 21 21",
+  "polymer_entities": [
+   {
+    "name": "1",
+    "n_seqres": 127
+   }
+  ],
+  "uniprot": [
+   {
+    "db": "UNP",
+    "acc": "O60885"
+   }
+  ],
+  "seq_differences": [
+   {
+    "chain": "A",
+    "res": "MET",
+    "num": "43",
+    "details": "conflict"
+   }
+  ],
+  "covalent_links_to_ligand": 0
+ },
+ "other_chain_contacts_excluded_atoms_4p5A": {},
+ "symmetry_mate_contacts_excluded_atoms_4p5A": 20,
+ "residues_outside_range_removed": 0,
+ "ligand_altlocs": "\u0000",
+ "ligand_mean_occupancy": 1.0,
+ "box": 22.0,
+ "centre": [
+  28.751,
+  15.826,
+  -2.335
+ ],
+ "residues_dropped": [],
+ "receptor_pdbqt_written": true,
+ "terminal_OXT_removed": 1,
+ "resolution": 1.6
+}

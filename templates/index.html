@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IntelligentLigPrep</title>
+  <meta name="description" content="A reproducible ligand-preparation and structural quality-control workflow for docking"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="https://3dmol.org/build/3Dmol-min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+
+<!-- ═══ NAV ══════════════════════════════════════════════════ -->
+<nav class="nav" id="top">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="logo-hex">💊</span>
+      <span>IntelligentLigPrep</span>
+    </a>
+    <div class="nav-links">
+      <a href="#tool">Tool</a>
+      <a href="#docs">Docs</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════════════════ -->
+<section class="hero" id="about">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+  </div>
+    <div class="hero-content">
+
+  <h1 class="hero-title">
+    <span class="title-accent">IntelligentLigPrep</span>
+  </h1>
+
+  <div class="hero-sub">
+    A reproducible ligand-preparation and structural quality-control workflow for docking: explicit standardisation, protonation, tautomer and stereochemistry handling, Meeko PDBQT output and transparent structure-level checks
+  </div>
+
+</div>
+  <div class="hero-molecule" aria-hidden="true">
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" class="mol-svg">
+      <circle cx="200" cy="200" r="190" stroke="rgba(27,78,184,0.07)" stroke-width="1"/>
+      <circle cx="200" cy="200" r="130" stroke="rgba(27,78,184,0.1)" stroke-width="1"/>
+      <line x1="200" y1="200" x2="270" y2="148" stroke="rgba(27,78,184,0.5)" stroke-width="2"/>
+      <line x1="200" y1="200" x2="270" y2="252" stroke="rgba(27,78,184,0.5)" stroke-width="2"/>
+      <line x1="200" y1="200" x2="130" y2="148" stroke="rgba(27,78,184,0.5)" stroke-width="2"/>
+      <line x1="200" y1="200" x2="130" y2="252" stroke="rgba(27,78,184,0.5)" stroke-width="2"/>
+      <line x1="200" y1="200" x2="200" y2="108" stroke="rgba(27,78,184,0.5)" stroke-width="2"/>
+      <line x1="270" y1="148" x2="338" y2="138" stroke="rgba(27,78,184,0.3)" stroke-width="1.5"/>
+      <line x1="270" y1="252" x2="338" y2="262" stroke="rgba(27,78,184,0.3)" stroke-width="1.5"/>
+      <line x1="130" y1="148" x2="62"  y2="138" stroke="rgba(27,78,184,0.3)" stroke-width="1.5"/>
+      <line x1="130" y1="252" x2="62"  y2="262" stroke="rgba(27,78,184,0.3)" stroke-width="1.5"/>
+      <line x1="200" y1="108" x2="200" y2="58"  stroke="rgba(29,158,117,0.4)" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="14" fill="#3B6FD6" opacity="0.9"/><text x="200" y="205" text-anchor="middle" fill="white" font-size="10" font-family="DM Mono" font-weight="500">C</text>
+      <circle cx="270" cy="148" r="12" fill="#1B4EB8" opacity="0.85"/><text x="270" y="153" text-anchor="middle" fill="white" font-size="9" font-family="DM Mono">N</text>
+      <circle cx="270" cy="252" r="12" fill="#1B4EB8" opacity="0.85"/><text x="270" y="257" text-anchor="middle" fill="white" font-size="9" font-family="DM Mono">C</text>
+      <circle cx="130" cy="148" r="12" fill="#3B6FD6" opacity="0.85"/><text x="130" y="153" text-anchor="middle" fill="white" font-size="9" font-family="DM Mono">O</text>
+      <circle cx="130" cy="252" r="12" fill="#1B4EB8" opacity="0.75"/><text x="130" y="257" text-anchor="middle" fill="white" font-size="9" font-family="DM Mono">C</text>
+      <circle cx="200" cy="108" r="10" fill="#123A8C" opacity="0.8"/><text x="200" y="113" text-anchor="middle" fill="white" font-size="8" font-family="DM Mono">N</text>
+      <circle cx="338" cy="138" r="9"  fill="#7FA2E8" opacity="0.7"/><text x="338" y="143" text-anchor="middle" fill="white" font-size="8" font-family="DM Mono">H</text>
+      <circle cx="62"  cy="138" r="9"  fill="#BA7517" opacity="0.75"/><text x="62"  y="143" text-anchor="middle" fill="white" font-size="8" font-family="DM Mono">O</text>
+      <circle cx="200" cy="58"  r="9"  fill="#378ADD" opacity="0.75"/><text x="200" y="63"  text-anchor="middle" fill="white" font-size="8" font-family="DM Mono">F</text>
+    </svg>
+  </div>
+</section>
+<!-- ═══ COMPOUND ANALYSIS TOOL ═══════════════════════════════════ -->
+<section class="tool-section" id="tool">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag"> COMPOUND ANALYSIS</span>
+      <h2>Ligand Preparation & Structural Quality Control for Docking Workflows</h2>
+      <p>Enter a ChEMBL compound identifier or a SMILES string</p>
+    </div>
+
+    <!-- Input card -->
+    <div class="input-card">
+      <div class="input-card-header">
+        <div class="input-card-icon">⬡</div>
+        <div>
+          <h3>Compound Input</h3>
+          <p>ChEMBL ID (CHEMBL followed by digits, e.g. CHEMBL25, CHEMBL941) or a SMILES string. If both are given, the SMILES is used.</p>
+        </div>
+      </div>
+      <div class="input-grid">
+        <div class="input-row">
+          <div class="input-wrapper">
+            <span class="input-prefix">ID://</span>
+            <input type="text" id="chembl_input" placeholder="CHEMBL25" autocomplete="off" spellcheck="false"/>
+            <button class="clear-btn" id="clear-btn" onclick="clearInput()" title="Clear">✕</button>
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-wrapper">
+            <span class="input-prefix">SMI://</span>
+            <input type="text" id="smiles_input" placeholder="CC(=O)Oc1ccccc1C(=O)O" autocomplete="off" spellcheck="false"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="opt-grid">
+        <label class="opt">pH
+          <input id="opt-ph" type="number" step="0.1" min="0" max="14" value="7.4"/>
+        </label>
+        <label class="opt">Tautomers
+          <select id="opt-tautomer">
+            <option value="as_given">Use input tautomer (report others)</option>
+            <option value="canonical">RDKit canonical tautomer</option>
+            <option value="enumerate">Enumerate all</option>
+          </select>
+        </label>
+        <label class="opt">Protonation states
+          <select id="opt-protomer">
+            <option value="first">First Dimorphite-DL state</option>
+            <option value="enumerate">Enumerate all plausible</option>
+          </select>
+        </label>
+        <label class="opt">Unspecified stereo
+          <select id="opt-stereo">
+            <option value="report">Report only</option>
+            <option value="enumerate">Enumerate stereoisomers</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="input-row">
+        <button class="btn-analyze" id="analyze-btn" onclick="runAnalysis()">
+          <span class="btn-text">Prepare Ligand</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+      <div class="example-chips">
+        <span class="chip-label">Quick examples:</span>
+        <button class="chip" onclick="setExample('CHEMBL25')">CHEMBL25 · Aspirin</button>
+        <button class="chip" onclick="setExample('CHEMBL192')">CHEMBL192 · Sildenafil</button>
+        <button class="chip" onclick="setExample('CHEMBL941')">CHEMBL941 · Imatinib</button>
+        <button class="chip" onclick="setExample('CHEMBL1642')">CHEMBL1642 · Imatinib mesylate</button>
+        <button class="chip" onclick="setExample('CHEMBL521')">CHEMBL521 · Ibuprofen</button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-panel" id="loading-panel" style="display:none;">
+      <div class="loading-spinner"></div>
+      <div class="loading-steps">
+        <div class="load-step active" id="ls1">Retrieving / parsing the input structure...</div>
+        <div class="load-step" id="ls2">Standardising (salts, charges, stereochemistry)...</div>
+        <div class="load-step" id="ls3">Protonation and tautomer handling...</div>
+        <div class="load-step" id="ls4">3D embedding (ETKDGv3) and MMFF94 minimisation...</div>
+        <div class="load-step" id="ls5">Meeko PDBQT preparation...</div>
+        <div class="load-step" id="ls6">Structural quality-control checks...</div>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div class="error-panel" id="error-panel" style="display:none;">
+      <span class="error-icon">⚠</span>
+      <div><strong id="error-title">Error</strong><p id="error-msg"></p></div>
+      <button onclick="hideError()">✕</button>
+    </div>
+
+    <!-- ═══ RESULTS ═══ -->
+    <div id="results-panel" style="display:none;">
+
+      <!-- Compound header -->
+      <div class="compound-header">
+        <div class="compound-id-badge">
+          <span class="cid-label" id="res-id-label">ChEMBL ID</span>
+          <span class="cid-value" id="res-chembl-id">—</span>
+        </div>
+        <div class="compound-name">
+          <h2 id="res-name">—</h2>
+          <span class="compound-formula" id="res-formula">—</span>
+        </div>
+        <div class="compound-meta-flags" id="res-meta-flags"></div>
+      </div>
+
+      <div class="qchips" id="res-summary" style="margin-top:14px;"></div>
+
+      <!-- Downloads -->
+      <div class="section-label" style="margin-top:24px;">// DOWNLOADS (selected prepared state)</div>
+      <div class="downloads-row">
+        <button class="dl-btn" onclick="downloadState('pdb_minimised')">
+          <span class="dl-icon">⬇</span>
+          <span><strong>Prepared PDB</strong><small>MMFF94-minimised · H added</small></span>
+        </button>
+        <button class="dl-btn" onclick="downloadState('pdb_embedded')">
+          <span class="dl-icon">⬇</span>
+          <span><strong>Initial PDB</strong><small>3D embed · no minimisation</small></span>
+        </button>
+        <button class="dl-btn" onclick="downloadReport()">
+          <span class="dl-icon">⬇</span>
+          <span><strong>Full Report (JSON)</strong><small>All checks · descriptors · versions</small></span>
+        </button>
+        <button class="dl-btn" onclick="downloadSMILES()">
+          <span class="dl-icon">⬇</span>
+          <span><strong>SMILES (.smi)</strong><small>Parent and prepared states</small></span>
+        </button>
+        <button class="dl-btn" onclick="downloadState('pdbqt')">
+          <span class="dl-icon">⬇</span>
+          <span><strong>Prepared PDBQT</strong><small>Meeko · AutoDock Vina-ready</small></span>
+        </button>
+      </div>
+
+      <!-- Prepared state selector -->
+      <div class="section-label">// PREPARED STATE</div>
+      <div class="state-bar">
+        <label class="opt" style="flex-direction:row;align-items:center;gap:10px;">State
+          <select id="state-select"></select>
+        </label>
+        <span class="state-info" id="state-info"></span>
+      </div>
+
+      <!-- 3D / 2D viewers -->
+      <div class="section-label">// STRUCTURE VISUALIZATION</div>
+      <div class="viewer-tabs">
+        <button class="vtab active" onclick="switchViewer('2d', this)">2D Structure</button>
+        <button class="vtab" onclick="switchViewer('3d-before', this)">3D Before Minimisation</button>
+        <button class="vtab" onclick="switchViewer('3d-after', this)">3D After Minimisation (MMFF94)</button>
+      </div>
+      <div class="viewer-panel">
+        <div id="view-2d" class="view-pane active">
+          <div id="svg2d-container" class="svg2d-box"></div>
+        </div>
+        <div id="view-3d-before" class="view-pane">
+          <div id="viewer3d-before" class="viewer3d"></div>
+        </div>
+        <div id="view-3d-after" class="view-pane">
+          <div id="viewer3d-after" class="viewer3d"></div>
+        </div>
+        <div class="viewer-legend">
+          <span class="legend-item"><span class="leg-dot" style="background:#e55"></span>O</span>
+          <span class="legend-item"><span class="leg-dot" style="background:#55f"></span>N</span>
+          <span class="legend-item"><span class="leg-dot" style="background:#5a5"></span>C</span>
+          <span class="legend-item"><span class="leg-dot" style="background:#fa0"></span>S</span>
+          <span class="legend-item"><span class="leg-dot" style="background:#0cf"></span>F/Cl</span>
+          <span class="legend-item"><span class="leg-dot" style="background:#fff"></span>H</span>
+        </div>
+      </div>
+
+      <!-- ═══ COLLAPSIBLE SECTIONS — CLICK A TITLE TO SHOW/HIDE ═══ -->
+
+      <div class="section-toggle-label" onclick="toggleSection('sec-qc-mol', this)">
+        <span>// STRUCTURE-LEVEL CHECKS</span><span class="toggle-chevron">▾</span>
+      </div>
+      <div class="collapsible-body" id="sec-qc-mol">
+        <table class="qc" id="qc-mol"></table>
+      </div>
+
+      <div class="section-toggle-label" onclick="toggleSection('sec-qc-state', this)">
+        <span>// CHECKS ON THE SELECTED PREPARED STATE</span><span class="toggle-chevron">▾</span>
+      </div>
+      <div class="collapsible-body" id="sec-qc-state">
+        <div class="qchips" id="state-summary" style="margin-bottom:12px;"></div>
+        <table class="qc" id="qc-state"></table>
+      </div>
+
+      <div class="section-toggle-label is-collapsed" onclick="toggleSection('sec-descriptors', this)">
+        <span>// MOLECULAR DESCRIPTORS & PUBLISHED RULE FLAGS</span><span class="toggle-chevron">▾</span>
+      </div>
+      <div class="collapsible-body collapsed" id="sec-descriptors">
+        <div class="features-grid" id="features-grid"></div>
+        <table class="qc rules-table" id="rules-table"></table>
+        <div class="pains-line" id="pains-line"></div>
+      </div>
+
+      <div class="section-toggle-label is-collapsed" id="sim-toggle" onclick="toggleSection('sec-similar', this)">
+        <span>// SIMILAR LIGANDS (ChEMBL Tanimoto ≥70%)</span><span class="toggle-chevron">▾</span>
+      </div>
+      <div class="collapsible-body collapsed" id="sec-similar">
+        <div class="similar-grid" id="similar-grid"></div>
+      </div>
+
+      <div class="section-toggle-label is-collapsed" onclick="toggleSection('sec-identifiers', this)">
+        <span>// IDENTIFIERS & PROVENANCE</span><span class="toggle-chevron">▾</span>
+      </div>
+      <div class="collapsible-body collapsed" id="sec-identifiers">
+        <div class="identifiers-card">
+          <div class="ident-row"><span class="ident-label">Parent SMILES</span><code class="ident-val" id="res-smiles">—</code><button class="copy-btn" onclick="copyText('res-smiles')" title="Copy">⎘</button></div>
+          <div class="ident-row"><span class="ident-label">Input SMILES</span><code class="ident-val" id="res-input-smiles">—</code><button class="copy-btn" onclick="copyText('res-input-smiles')" title="Copy">⎘</button></div>
+          <div class="ident-row"><span class="ident-label">InChI Key</span><code class="ident-val" id="res-inchikey">—</code><button class="copy-btn" onclick="copyText('res-inchikey')" title="Copy">⎘</button></div>
+          <div class="ident-row"><span class="ident-label">Molecular Formula</span><code class="ident-val" id="res-formula2">—</code></div>
+          <div class="ident-row"><span class="ident-label">Exact MW</span><code class="ident-val" id="res-exactmw">—</code></div>
+          <div class="ident-row"><span class="ident-label">Options used</span><code class="ident-val" id="res-options">—</code></div>
+          <div class="ident-row"><span class="ident-label">Software versions</span><code class="ident-val" id="res-versions">—</code></div>
+          <div class="ident-row"><span class="ident-label">Processing Time</span><code class="ident-val" id="res-time">—</code></div>
+        </div>
+      </div>
+
+      <div class="section-toggle-label" onclick="toggleSection('sec-notes', this)">
+        <span>// WHAT THIS REPORT DOES AND DOES NOT TELL YOU</span><span class="toggle-chevron">▾</span>
+      </div>
+      <div class="collapsible-body" id="sec-notes">
+        <ul class="note-list">
+          <li>Every check is a measurement or a published rule applied to the prepared structure. There is no composite score and no prediction of binding, activity, ADMET or "docking readiness".</li>
+          <li>Protonation uses Dimorphite-DL (a generic substructure pKa table, not molecule-specific). When several states are plausible, the first is prepared unless "enumerate" is chosen.</li>
+          <li>RDKit tautomer canonicalisation is a scoring heuristic, not a pH-specific prediction. Other tautomers are reported but prepared only if "canonical" or "enumerate" is chosen.</li>
+          <li>One MMFF94 conformer is produced (ETKDGv3, fixed seed): a starting geometry for a flexible-ligand docking program, not a conformational ensemble.</li>
+          <li>A check marked <em>not assessed</em> could not be evaluated for this input; it is never silently counted as passed.</li>
+          <li>Receptor preparation, docking and scoring are outside the scope of this tool.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DOCUMENTATION ══════════════════════════════════════════ -->
+<section class="docs-section" id="docs">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">DOCUMENTATION</span>
+      <h2>About IntelligentLigPrep</h2>
+      <p>A concise reference for users and researchers. Full details are given in the associated publication.</p>
+    </div>
+
+    <!-- 4 explainer cards in a strict 2×2 grid -->
+    <div class="docs-grid">
+      <div class="doc-card">
+        <h4>What is Ligand Preparation?</h4>
+        <p>
+          Ligand preparation converts a 2D chemical structure into a defined 3D molecule ready for computational use.
+          It includes standardisation, assigning a protonation state and tautomer, adding hydrogens, generating 3D coordinates,
+          minimising the geometry with a force field and writing the docking input format.
+        </p>
+      </div>
+
+      <div class="doc-card">
+        <h4>Why Does Preparation Matter for Docking?</h4>
+        <p>
+          Docking programs evaluate ligand–target interactions from three-dimensional geometry, atom types and charges.
+          A wrong salt form, protonation state, tautomer or stereocentre changes the molecule that is docked, and
+          such changes are easy to miss and hard to trace afterwards. Recording every choice makes a study reproducible.
+        </p>
+      </div>
+
+      <div class="doc-card">
+        <h4>What Are the Structural Quality-Control Checks?</h4>
+        <p>
+          Each structure is checked for a clean input (single component, supported elements) and each prepared state for stereochemistry retained in 3D, gross
+          intramolecular clashes, aromatic-ring planarity and a valid PDBQT (atom types, charge sum, torsion tree, round trip). Every check reports pass, warn, fail, info or
+          <em>not assessed</em> together with the measured value. Checks are transparent rules, not a learned model.
+        </p>
+      </div>
+
+      <div class="doc-card">
+        <h4>Important note</h4>
+        <p>
+          The report describes the correctness and provenance of the prepared structure. It is not a predictor of binding
+          affinity, activity or docking success, and no composite score is computed. Preparation correctness, structural
+          correctness and docking performance are separate questions.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+ <!-- Pipeline -->
+<section class="pipeline-section" id="pipeline">
+<div class="container">
+<div class="pipeline-header section-header">
+  <span class="section-tag"> PRE-DOCKING WORKFLOW</span>
+  <h2>How IntelligentLigPrep Works</h2>
+</div>
+
+<div class="pipeline-steps">
+  <div class="pipe-step">
+    <div class="pipe-num">01</div>
+    <h4>Input & Standardisation</h4>
+    <p>Retrieve the structure from ChEMBL or parse a SMILES, remove salts and counter-ions, neutralise and sanitise.</p>
+  </div>
+
+  <div class="pipe-step">
+    <div class="pipe-num">02</div>
+    <h4>Protonation, Tautomers & Stereo</h4>
+    <p>Assign pH-dependent states (Dimorphite-DL), report tautomers and flag unspecified stereocentres.</p>
+  </div>
+
+  <div class="pipe-step">
+    <div class="pipe-num">03</div>
+    <h4>3D Structure & Minimisation</h4>
+    <p>Embed 3D coordinates with ETKDGv3 and minimise with MMFF94 (UFF if MMFF94 is unavailable).</p>
+  </div>
+
+  <div class="pipe-step">
+    <div class="pipe-num">04</div>
+    <h4>PDBQT Preparation</h4>
+    <p>Write a Meeko PDBQT and verify that it can be parsed back with the intended charge and torsion tree.</p>
+  </div>
+
+  <div class="pipe-step">
+    <div class="pipe-num">05</div>
+    <h4>Structural Quality Control</h4>
+    <p>Run transparent pass / warn / fail checks on the input, stereochemistry, geometry, clashes and PDBQT consistency.</p>
+  </div>
+
+  <div class="pipe-step">
+    <div class="pipe-num">06</div>
+    <h4>Provenance Report</h4>
+    <p>Return the prepared files, every check with its measured value, the options and the software versions used.</p>
+  </div>
+</div>
+</div>
+</section>
+<!-- ═══ CONTACT ════════════════════════════════════════════════ -->
+<section class="contact-section" id="contact">
+  <div class="container contact-inner">
+    <div class="contact-text">
+      <span class="section-tag alt">CITATION & CONTACT</span>
+      <h2>About IntelligentLigPrep</h2>
+      
+      <p>If you use this platform in your research, please cite:</p>
+      <div class="citation-box">
+        <code>[Mahjoub R et al.] IntelligentLigPrep: a reproducible ligand-preparation and structural quality-control workflow for docking, with comparative benchmarking, in preparation, 2026.</code>
+      </div>
+      <div class="contact-links">
+        <a href="https://www.ebi.ac.uk/chembl/" class="ext-link" target="_blank">ChEMBL ↗</a>
+        <a href="https://www.rdkit.org/" class="ext-link" target="_blank">RDKit ↗</a>
+        <a href="https://autodock.scripps.edu/" class="ext-link" target="_blank">AutoDock Vina ↗</a>
+        <a href="https://github.com/forlilab/Meeko" class="ext-link" target="_blank">Meeko ↗</a>
+        <a href="https://3dmol.csb.pitt.edu/" class="ext-link" target="_blank">3Dmol.js ↗</a>
+      </div>
+    </div>
+   <div class="contact-card">
+  <h4>Get in Touch</h4>
+  <p>Questions, bug reports, or collaboration:</p>
+
+  <div class="contact-field">
+    <span>📧</span>
+    <span><strong>Developed by:</strong> rihab.mahjoub@pasteur.utm.tn / ghada.mahjoub@pasteur.utm.tn</span>
+  </div>
+
+  <div class="contact-field">
+    <span>🎨</span>
+    <span><strong>Designed by:</strong> kais.ghedira@pasteur.tn / oussama.khamassi@pasteur.tn </span>
+  </div>
+
+  <div class="contact-field">
+    <span>🔬</span>
+    <span>BIMS Lab — Institut Pasteur Tunis</span>
+  </div>
+
+  <div class="contact-field">
+    <span>📄</span>
+    <span>Article in preparation — 2026</span>
+  </div>
+</div>
+</div>
+</section>
+  
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="logo-hex">💊</span> IntelligentLigPrep </div>
+    <p class="footer-copy">© 2026 IntelligentLigPrep — Academic Research Platform | BIMS lab · All rights reserved</p>
+  </div>
+</footer>
+
+<style>
+  /* ============================================================
+     FIXES — Pipeline section title/boxes + Contact card weight
+     (Appended after style.css so these rules win on equal specificity)
+     ============================================================ */
+
+  /* Pipeline title: same big, centered treatment as the other
+     section headers (Compound Analysis / Documentation) */
+  .pipeline-header.section-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 56px;
+  }
+  .pipeline-header.section-header .section-tag {
+    display: inline-block;
+  }
+  .pipeline-header.section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    line-height: 1.15;
+    margin: 14px 0 16px;
+  }
+  .pipeline-header.section-header p {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.8;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* Pipeline boxes: clearer cards with real contrast, readable text */
+  .pipeline-steps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 22px;
+    margin-top: 8px;
+  }
+  .pipe-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 190px;
+    padding: 28px 20px;
+    background: var(--box-light-blue);
+    border: 1px solid var(--box-light-blue-border);
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(27, 78, 184, 0.10);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .pipe-step:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    background: var(--bg-card2);
+  }
+  .pipe-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .pipe-icon {
+    font-size: 1.9rem;
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+  .pipe-step h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    margin: 0 0 10px;
+  }
+  .pipe-step p {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    opacity: 0.85;
+    margin: 0;
+  }
+  .pipe-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+  }
+  .pipe-connector .pipe-line { display: none; }
+  .pipe-connector .pipe-arrow-icon {
+    font-size: 1.3rem;
+    color: var(--accent);
+    opacity: 0.7;
+  }
+  @media (max-width: 900px) {
+    .pipeline-steps { flex-direction: column; align-items: center; }
+    .pipe-connector { transform: rotate(90deg); margin: -6px 0; }
+  }
+
+  /* Contact card: clear, regular-weight text (not bold) */
+  .contact-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+  }
+  .contact-card p {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+  }
+  .contact-card .contact-field,
+  .contact-card .contact-field span {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400 !important;
+    font-style: normal;
+  }
+</style>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

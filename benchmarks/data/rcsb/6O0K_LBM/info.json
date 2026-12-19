@@ -1,0 +1,74 @@
+{
+ "complex_id": "6O0K_LBM",
+ "pdb_id": "6O0K",
+ "ligand": "LBM",
+ "ligand_chain": "A",
+ "altloc": "A",
+ "ligand_smiles_from_entry": "CC1(C)CCC(CN2CCN(c3ccc(C(=O)NS(=O)(=O)c4ccc(NCC5CCOCC5)c([N+](=O)[O-])c4)c(Oc4cnc5[nH]ccc5c4)c3)CC2)=C(c2ccc(Cl)cc2)C1",
+ "heavy_atoms": 61,
+ "ccd_net_charge": 0,
+ "reference_neutralised_from_ccd_cation": false,
+ "reference_formal_charge": 0,
+ "receptor_chains": [
+  "A"
+ ],
+ "missing_heavy_atoms_rebuilt": 3,
+ "internal_gaps_not_built": 0,
+ "ligand_identity": {
+  "ccd_formula": "C45 H50 Cl N7 O7 S",
+  "ccd_name": "4-{4-[(4'-chloro-5,5-dimethyl[3,4,5,6-tetrahydro[1,1'-biphenyl]]-2-yl)methyl]piperazin-1-yl}-N-[(3-nitro-4-{[(oxan-4-yl )methyl]amino}phenyl)sulfonyl]-2-[(1H-pyrrolo[2,3-b]pyridin-5-yl)oxy]benzamide",
+  "heavy_atoms_expected": 61,
+  "heavy_atoms_in_entry": 61,
+  "heavy_atom_composition_match": true,
+  "ccd_descriptor_in_entry": false,
+  "max_bond_length_deviation_from_covalent_radii_A": 0.28,
+  "n_components_in_graph": 1,
+  "inchi_entry": "InChI=1S/C45H50ClN7O7S/c1-45(2)15-11-33(39(26-45)31-3-5-34(46)6-4-31)29-51-17-19-52(20-18-51)35-7-9-38(42(24-35)60-36-23-32-12-16-47-43(32)49-28-36)44(54)50-61(57,58)37-8-10-40(41(25-37)53(55)56)48-27-30-13-21-59-22-14-30/h3-10,12,16,23-25,28,30,48H,11,13-15,17-22,26-27,29H2,1-2H3,(H,47,49)(H,50,54)"
+ },
+ "entry_metadata": {
+  "title": "crystal structure of BCL-2 with venetoclax",
+  "method": "X-RAY DIFFRACTION",
+  "resolution": 1.62,
+  "deposited": "2019-02-16",
+  "r_free": "0.2024",
+  "r_work": "0.1612",
+  "space_group": "P 21 21 21",
+  "polymer_entities": [
+   {
+    "name": "1",
+    "n_seqres": 166
+   }
+  ],
+  "uniprot": [
+   {
+    "db": "UNP",
+    "acc": "P10415"
+   },
+   {
+    "db": "UNP",
+    "acc": "Q07817"
+   },
+   {
+    "db": "UNP",
+    "acc": "P10415"
+   }
+  ],
+  "seq_differences": [],
+  "covalent_links_to_ligand": 0
+ },
+ "other_chain_contacts_excluded_atoms_4p5A": {},
+ "symmetry_mate_contacts_excluded_atoms_4p5A": 4,
+ "residues_outside_range_removed": 0,
+ "ligand_altlocs": "A",
+ "ligand_mean_occupancy": 0.61,
+ "box": 29,
+ "centre": [
+  -15.357,
+  2.24,
+  -9.562
+ ],
+ "residues_dropped": [],
+ "receptor_pdbqt_written": true,
+ "terminal_OXT_removed": 1,
+ "resolution": 1.62
+}
